@@ -48,11 +48,6 @@ bn.labs = c("burn with 8 burnt neighbors",
             "burn with 1 burnt neighbor")
 names(bn.labs) = c(8, 4, 1)
 
-cd.labs = c("cycle = 100 ticks", "cycle = 250 ticks")
-names(cd.labs) = c(100, 250)
-vs.labs = c("productive start", "unproductive start")
-names(vs.labs) = c("\"productive\"", "\"unproductive\"")
-
 
 ##### mean burn probability #####
 hist(data$mean.burn.prob)
@@ -69,8 +64,8 @@ mbp.plot = ggplot(sampled_data) +
   labs(y = "mean burn preference", x = "ticks", color = "cost of burning") +
   theme(legend.position = "none", axis.title = element_text(size = 8))
 plot(mbp.plot)
-ggsave(filename = "preliminary_figures/sampled_burn_prob_over_time.png", plot = mbp.plot, 
-       dpi = 300, width = 8, height = 3.5)
+# ggsave(filename = "preliminary_figures/sampled_burn_prob_over_time.png", plot = mbp.plot, 
+#        dpi = 300, width = 8, height = 3.5)
 
 
 ##### benefit ratio #####
@@ -87,8 +82,8 @@ br.plot = ggplot(sampled_data %>% filter(ticks > 0)) +
   labs(y = "proportion of burning benefits for self", x = "ticks", color = "cost of burning") +
   theme(legend.position = "none", axis.title = element_text(size = 8), strip.text = element_text(size = 6))
 plot(br.plot)
-ggsave(filename = "preliminary_figures/sampled_self_benefit_prop_over_time.png", plot = br.plot, 
-       dpi = 300, width = 8, height = 3.5)
+# ggsave(filename = "preliminary_figures/sampled_self_benefit_prop_over_time.png", plot = br.plot, 
+#        dpi = 300, width = 8, height = 3.5)
 
 # hist((sampled_data %>% filter(ticks > 0))$bself.prop)
 # fit1.bself = glm(bself.prop ~ ticks*(.), data = sampled_data %>% select_at(c("ticks", parameters, "bself.prop"), family = "poisson"))
