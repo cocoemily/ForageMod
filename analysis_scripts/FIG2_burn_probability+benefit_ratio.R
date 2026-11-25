@@ -61,9 +61,9 @@ mbp.plot = ggplot(sampled_data) +
   facet_grid(`movement-model` ~ `burn-cost`, labeller = 
                labeller(`burn-cost` = bc.labs, `burn-veg-type-threshold` = bt.labs, 
                         `burnt-neighbor-limit` = bn.labs)) +
-  labs(y = "mean burn preference", x = "ticks", color = "cost of burning") +
+  labs(y = "mean burn preference", x = "foraging bouts (ticks)", color = "cost of burning") +
   theme(legend.position = "none", axis.title = element_text(size = 8))
-plot(mbp.plot)
+# plot(mbp.plot)
 # ggsave(filename = "preliminary_figures/sampled_burn_prob_over_time.png", plot = mbp.plot, 
 #        dpi = 300, width = 8, height = 3.5)
 
@@ -79,9 +79,9 @@ br.plot = ggplot(sampled_data %>% filter(ticks > 0)) +
   geom_hline(yintercept = 0, linetype = "dotted") +
   facet_grid( `movement-model` ~ `burn-cost`, labeller = 
                labeller(`burn-cost` = bc.labs)) +
-  labs(y = "proportion of burning benefits for self", x = "ticks", color = "cost of burning") +
+  labs(y = "proportion of burning benefits for self", x = "foraging bouts (ticks)", color = "cost of burning") +
   theme(legend.position = "none", axis.title = element_text(size = 8), strip.text = element_text(size = 6))
-plot(br.plot)
+# plot(br.plot)
 # ggsave(filename = "preliminary_figures/sampled_self_benefit_prop_over_time.png", plot = br.plot, 
 #        dpi = 300, width = 8, height = 3.5)
 
@@ -97,7 +97,7 @@ mbp.plot2 = ggplot(data) +
                      labels = bc.labs, 
                      guide = "legend") +
   geom_hline(yintercept = 0, linetype = "dotted") +
-  labs(y = "mean burning preference", x = "ticks", color = "") +
+  labs(y = "mean burning preference", x = "foraging bouts (ticks)", color = "") +
   theme(axis.title = element_text(size = 8)) +
   guides(colour = guide_legend(override.aes = list(linewidth = 2)))
 
@@ -108,7 +108,7 @@ br.plot2 = ggplot(data %>% filter(ticks > 0)) +
                      labels = bc.labs, 
                      guide = "legend") +
   geom_hline(yintercept = 0, linetype = "dotted") +
-  labs(y = "proportion of burning benefits for self", x = "ticks", color = "") +
+  labs(y = "proportion of burning benefits for self", x = "foraging bouts (ticks)", color = "") +
   theme(axis.title = element_text(size = 8)) +
   guides(colour = guide_legend(override.aes = list(linewidth = 2)))
 
