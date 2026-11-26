@@ -16,6 +16,8 @@ veg.data$`burn-veg-type-threshold` = as.factor(veg.data$`burn-veg-type-threshold
 veg.data$`movement-model` = factor(veg.data$`movement-model`, 
                                    levels = c("\"Random Walk\"", "\"Directed Walk\""))
 
+veg.data = veg.data %>% filter(ticks >= 600)
+
 #create labels
 start.labs = c("start with unproductive vegetation", "start with productive vegetation")
 names(start.labs) = c("\"unproductive\"", "\"productive\"")
