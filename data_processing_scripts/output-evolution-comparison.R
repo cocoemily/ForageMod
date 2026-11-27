@@ -29,83 +29,104 @@ data$unforageable = data$veg_0 + data$burnt
 data$bself.prop = data$benefit_self / ((data$pop.density * 51 * 51) * data$mean.fm) #proportion of average total foraging events that result in a benefit to self
 data$bother.prop = data$benefit_other / ((data$pop.density * 51 * 51) * data$mean.fm) #proportion of average total foraging events that result in a benefit to self
 
+data$avg.fi.count = (data$pop.density * (51 * 51)) * data$mean.fi #calculating raw average interaction counts 
+
 experiments = unique(data$exp)
 exp_list = split(data, data$exp)
+
+calc_window_diff <- function(df, var) {
+  df_ord <- df %>%
+    dplyr::arrange(ticks) %>%
+    dplyr::select(ticks, val = dplyr::all_of(var)) %>%
+    tidyr::drop_na()
+  
+  if (nrow(df_ord) < 2) {
+    return(list(start = NA_real_, end = NA_real_, diff = NA_real_, avg = NA_real_))
+  }
+  
+  k <- max(floor(nrow(df_ord) * 0.20), 1L)
+  k <- min(k, floor(nrow(df_ord) / 2))
+  k <- max(k, 1L)
+  
+  start_val <- stats::median(utils::head(df_ord$val, k), na.rm = TRUE)
+  end_val   <- stats::median(utils::tail(df_ord$val, k), na.rm = TRUE)
+  diff_val  <- end_val - start_val
+  avg_val   <- mean(df_ord$val, na.rm = TRUE)
+  
+  list(start = start_val, end = end_val, diff = diff_val, avg = avg_val)
+}
+
 
 num_cores <- detectCores() - 8
 cl <- makeCluster(num_cores)
 registerDoParallel(cl)
 
-final.data <- foreach(
-  x = exp_list, 
-  .packages = c("tidyverse"),
-  .combine = bind_rows,
-  .errorhandling = "stop"
-) %dopar% {
-  
-  tick.seq = NULL
-  if(first(x$`cycle-duration`) == 250) {
-    tick.seq = seq(from = 0, to = 4000, by = 250)
-  } else {
-    tick.seq = seq(from = 0, to = 4000, by = 100)
-  }
-  
-  tick_results <- map_dfr(1:(length(tick.seq) - 1), function(i) {
-    lmdata = x %>% filter(ticks > tick.seq[i] & ticks <= tick.seq[i + 1])
-    
-    if(tick.seq[i] == 0) {lmdata = x %>% filter(ticks > (tick.seq[i] + 1) & ticks <= tick.seq[i + 1])}
-    
-    if(nrow(lmdata) < 2) return(NULL)
-    
-    bp.fit = lm(mean.burn.prob ~ ticks, data = lmdata)
-    pd.fit = lm(pop.density ~ ticks, data = lmdata)
-    mv.fit = lm(mean.fm ~ ticks, data = lmdata)
-    int.fit = lm(mean.fi ~ ticks, data = lmdata)
-    sint.fit = lm(mean.same.fi ~ ticks, data = lmdata)
-    br1.fit = lm(bself.prop ~ ticks, data = lmdata)
-    br2.fit = lm(bother.prop ~ ticks, data = lmdata)
-    sim.fit = lm(net.sim ~ ticks, data = lmdata)
-    dist.fit = lm(net.clust ~ ticks, data = lmdata)
-    
-    data.frame(
-      exp = first(x$exp), 
-      tick_range = paste0(tick.seq[i] + 1, "-", tick.seq[i+1]),
-      climate.condition = first(lmdata$climate.condition),
-      start.burn.prob = summary(bp.fit)$coefficients[1,1] + (tick.seq[i] * summary(bp.fit)$coefficients[2,1]),
-      end.burn.prob = summary(bp.fit)$coefficients[1,1] + (tick.seq[i + 1] * summary(bp.fit)$coefficients[2,1]),
-      slope.burn.prob = summary(bp.fit)$coefficients[2,1],
-      start.pop.density = summary(pd.fit)$coefficients[1,1] + (tick.seq[i] * summary(pd.fit)$coefficients[2,1]),
-      end.pop.density = summary(pd.fit)$coefficients[1,1] + (tick.seq[i + 1] * summary(pd.fit)$coefficients[2,1]),
-      slope.pop.density = summary(pd.fit)$coefficients[2,1],
-      start.steps = summary(mv.fit)$coefficients[1,1] + (tick.seq[i] * summary(mv.fit)$coefficients[2,1]),
-      end.steps = summary(mv.fit)$coefficients[1,1] + (tick.seq[i + 1] * summary(mv.fit)$coefficients[2,1]),
-      slope.steps = summary(mv.fit)$coefficients[2,1],
-      start.interactions = summary(int.fit)$coefficients[1,1] + (tick.seq[i] * summary(int.fit)$coefficients[2,1]),
-      end.interactions = summary(int.fit)$coefficients[1,1] + (tick.seq[i + 1] * summary(int.fit)$coefficients[2,1]),
-      slope.interactions = summary(int.fit)$coefficients[2,1],
-      start.same.interactions = summary(sint.fit)$coefficients[1,1] + (tick.seq[i] * summary(sint.fit)$coefficients[2,1]),
-      end.same.interactions = summary(sint.fit)$coefficients[1,1] + (tick.seq[i + 1] * summary(sint.fit)$coefficients[2,1]),
-      slope.same.interactions = summary(sint.fit)$coefficients[2,1],
-      avg.prop.unforageable = mean(lmdata$unforageable),
-      sd.prop.unforageable = sd(lmdata$unforageable),
-      start.bself.prop = summary(br1.fit)$coefficients[1,1] + (tick.seq[i] * summary(br1.fit)$coefficients[2,1]),
-      end.bself.prop = summary(br1.fit)$coefficients[1,1] + (tick.seq[i + 1] * summary(br1.fit)$coefficients[2,1]),
-      slope.bself.prop = summary(br1.fit)$coefficients[2,1],
-      start.bother.prop = summary(br2.fit)$coefficients[1,1] + (tick.seq[i] * summary(br2.fit)$coefficients[2,1]), 
-      end.bother.prop = summary(br2.fit)$coefficients[1,1] + (tick.seq[i + 1] * summary(br2.fit)$coefficients[2,1]),
-      slope.bother.prop = summary(br2.fit)$coefficients[2,1],
-      start.net.sim = summary(sim.fit)$coefficients[1,1] + (tick.seq[i] * summary(sim.fit)$coefficients[2,1]),
-      end.net.sim = summary(sim.fit)$coefficients[1,1] + (tick.seq[i + 1] * summary(sim.fit)$coefficients[2,1]),
-      slope.net.sim = summary(sim.fit)$coefficients[2,1],
-      start.net.dist = summary(dist.fit)$coefficients[1,1] + (tick.seq[i] * summary(dist.fit)$coefficients[2,1]),
-      end.net.dist = summary(dist.fit)$coefficients[1,1] + (tick.seq[i + 1] * summary(dist.fit)$coefficients[2,1]),
-      slope.net.dist = summary(dist.fit)$coefficients[2,1]
-    )
-  })
-  return(tick_results)
-}
+metrics <- c(
+  "mean.burn.prob",
+  "pop.density",
+  "mean.fm",
+  "mean.fi",
+  "mean.same.fi",
+  "bself.prop",
+  "bother.prop",
+  "net.sim",
+  "net.clust",
+  "avg.fi.count"
+)
 
-stopCluster(cl)
+final.data <- tryCatch(
+  {
+    foreach(
+      x = exp_list,
+      .packages = c("tidyverse"),
+      .export = c("calc_window_diff", "metrics"),
+      .combine = bind_rows,
+      .errorhandling = "stop"
+    ) %dopar% {
+      cyc_dur <- as.numeric(as.character(first(x$`cycle-duration`)))
+      step_size <- if (!is.na(cyc_dur) && cyc_dur == 250) 250 else 100
+      tick.seq <- seq(from = 0, to = 4000, by = step_size)
+      
+      map_dfr(seq_len(length(tick.seq) - 1), function(i) {
+        t0 <- tick.seq[i]
+        t1 <- tick.seq[i + 1]
+        
+        lmdata <- x %>% filter(ticks > t0 & ticks <= t1)
+        if (nrow(lmdata) < 2) return(NULL)
+        
+        out <- tibble(
+          exp = first(x$exp),
+          tick_range = paste0(t0 + 1, "-", t1),
+          tick_mid = (t0 + t1) / 2,
+          climate.condition = first(lmdata$climate.condition),
+          avg.prop.unforageable = mean(lmdata$unforageable, na.rm = TRUE),
+          sd.prop.unforageable = sd(lmdata$unforageable, na.rm = TRUE)
+        )
+        
+        for (m in metrics) {
+          res <- calc_window_diff(lmdata, m)
+          out[[paste0("start.", m)]] <- res$start
+          out[[paste0("end.", m)]]   <- res$end
+          out[[paste0("diff.", m)]]  <- res$diff
+          out[[paste0("avg.", m)]]   <- res$avg
+        }
+        
+        out
+      })
+    }
+  },
+  finally = {
+    parallel::stopCluster(cl)
+  }
+)
+
+final.data = final.data %>%
+  left_join(
+    data %>%
+      select(all_of(c("exp", parameters))) %>%
+      distinct(exp, .keep_all = TRUE),
+    by = "exp"
+  )
 
 write_rds(final.data, file = "results/outputs/output-evolution-comparison.rds")
 

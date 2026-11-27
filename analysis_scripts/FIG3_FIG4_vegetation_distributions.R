@@ -16,8 +16,6 @@ veg.data$`burn-veg-type-threshold` = as.factor(veg.data$`burn-veg-type-threshold
 veg.data$`movement-model` = factor(veg.data$`movement-model`, 
                                    levels = c("\"Random Walk\"", "\"Directed Walk\""))
 
-veg.data = veg.data %>% filter(ticks >= 600)
-
 #create labels
 start.labs = c("start with unproductive vegetation", "start with productive vegetation")
 names(start.labs) = c("\"unproductive\"", "\"productive\"")
@@ -50,17 +48,17 @@ group_cols <- c("exp", parameters)
 
 
 ####vegetation spatial autocorrelation####
-# veg.cluster.plot = ggplot(veg.data %>% filter(p.value < 0.05)) +
-#   geom_boxplot(mapping = aes(x = ticks, y = morans.i, color = climate.condition, group = ticks)) +
-#   geom_smooth(mapping = aes(x = ticks, y = morans.i), method = "lm") +
-#   facet_grid(`movement-model` ~ `cycle-duration` + `veg-cycle-start` , labeller = 
-#                labeller(`cycle-duration` = cycle.labs, 
-#                         `veg-cycle-start` = start.labs, 
-#                         `movement-model` = move.labs)) +
-#   labs(color = "climate condition", y = "Global Moran's I") +
-#   scale_color_brewer(palette = "Dark2") +
-#   theme(legend.position = "bottom", strip.text = element_text(size = 6.5),)
-# plot(veg.cluster.plot)
+veg.cluster.plot = ggplot(veg.data %>% filter(p.value < 0.05)) +
+  geom_boxplot(mapping = aes(x = ticks, y = morans.i, color = climate.condition, group = ticks)) +
+  geom_smooth(mapping = aes(x = ticks, y = morans.i), method = "lm") +
+  facet_grid(`movement-model` ~ `cycle-duration` + `veg-cycle-start` , labeller =
+               labeller(`cycle-duration` = cycle.labs,
+                        `veg-cycle-start` = start.labs,
+                        `movement-model` = move.labs)) +
+  labs(color = "climate condition", y = "Global Moran's I") +
+  scale_color_brewer(palette = "Dark2") +
+  theme(legend.position = "bottom", strip.text = element_text(size = 6.5),)
+plot(veg.cluster.plot)
 
 # ggsave(filename = "preliminary_figures/veg-type-clustering.png", plot = veg.cluster.plot,
 #        dpi = 300, width = 8, height = 5.5)
@@ -219,13 +217,11 @@ p2 = ggplot(delta.data, aes(x = `burn-cost`, y = delta_shannon, color = `burn-co
     size = 0.45,
     linewidth = 0.7
   ) +
-  facet_grid(
-    `movement-model` ~ `burnt-neighbor-limit` + `burn-veg-type-threshold`,
+  facet_wrap( ~  `burn-veg-type-threshold` + `burnt-neighbor-limit`,
     labeller = labeller(
       `burnt-neighbor-limit` = bn.labs,
       `burn-veg-type-threshold` = bt.labs,
-      `movement-model` = move.labs
-    )
+    ), ncol = 3, nrow = 1
   ) +
   labs(
     x = "Burn Cost",
@@ -245,4 +241,4 @@ p2 = ggplot(delta.data, aes(x = `burn-cost`, y = delta_shannon, color = `burn-co
 plot(p2)
 
 ggsave(filename = "figures/veg-type-diversity.png", plot = p2,
-       dpi = 300, width = 8, height = 5)
+       dpi = 300, width = 8, height = 4)
