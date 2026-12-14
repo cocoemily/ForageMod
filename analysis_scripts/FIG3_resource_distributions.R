@@ -240,5 +240,5 @@ p2 = ggplot(delta.data, aes(x = `burn-cost`, y = delta_shannon, color = `burn-co
 
 plot(p2)
 
-ggsave(filename = "figures/veg-type-diversity.png", plot = p2,
-       dpi = 300, width = 8, height = 4)
+# ggsave(filename = "figures/veg-type-diversity.png", plot = p2,
+#        dpi = 300, width = 8, height = 4)

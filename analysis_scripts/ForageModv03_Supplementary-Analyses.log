@@ -1,0 +1,1054 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.7)  7 DEC 2026 17:43
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**ForageModv03_Supplementary-Analyses.tex
+(./ForageModv03_Supplementary-Analyses.tex
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-11-26>
+(c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
+(c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/base/size10.clo
+File: size10.clo 2026-06-04 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count276
+\c@section=\count277
+\c@subsection=\count278
+\c@subsubsection=\count279
+\c@paragraph=\count280
+\c@subparagraph=\count281
+\c@figure=\count282
+\c@table=\count283
+\abovecaptionskip=\skip50
+\belowcaptionskip=\skip51
+\bibindent=\dimen150
+) (c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsmath.sty
+Package: amsmath 2026-08-26 v2.18e AMS math features
+\@mathmargin=\skip52
+For additional information on amsmath, use the `?' option.
+(c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amstext.sty
+Package: amstext 2026/06/26 v2.01 AMS text
+(c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks17
+\ex@=\dimen151
+)) (c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen152
+) (c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count284
+LaTeX Info: Redefining \frac on input line 233.
+\uproot@=\count285
+\leftroot@=\count286
+LaTeX Info: Redefining \overline on input line 370.
+LaTeX Info: Redefining \colon on input line 381.
+\classnum@=\count287
+\DOTSCASE@=\count288
+LaTeX Info: Redefining \ldots on input line 467.
+LaTeX Info: Redefining \dots on input line 470.
+LaTeX Info: Redefining \cdots on input line 591.
+\Mathstrutbox@=\box53
+\strutbox@=\box54
+LaTeX Info: Redefining \big on input line 693.
+LaTeX Info: Redefining \Big on input line 694.
+LaTeX Info: Redefining \bigg on input line 695.
+LaTeX Info: Redefining \Bigg on input line 696.
+\big@size=\dimen153
+LaTeX Font Info:    Redeclaring font encoding OML on input line 714.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 715.
+\macc@depth=\count289
+LaTeX Info: Redefining \bmod on input line 876.
+LaTeX Info: Redefining \pmod on input line 881.
+LaTeX Info: Redefining \smash on input line 911.
+LaTeX Info: Redefining \relbar on input line 941.
+LaTeX Info: Redefining \Relbar on input line 942.
+\c@MaxMatrixCols=\count290
+\dotsspace@=\muskip17
+\c@parentequation=\count291
+\dspbrk@lvl=\count292
+\tag@help=\toks18
+\row@=\count293
+\column@=\count294
+\maxfields@=\count295
+\andhelp@=\toks19
+\eqnshift@=\dimen154
+\alignsep@=\dimen155
+\tagshift@=\dimen156
+\tagwidth@=\dimen157
+\totwidth@=\dimen158
+\lineht@=\dimen159
+\@envbody=\toks20
+\multlinegap=\skip53
+\multlinetaggap=\skip54
+\mathdisplay@stack=\toks21
+LaTeX Info: Redefining \[ on input line 2937.
+LaTeX Info: Redefining \] on input line 2938.
+) (c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/amssymb.sty
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+(c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/amsfonts.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\symAMSa=\mathgroup4
+\symAMSb=\mathgroup5
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+)) (c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/iftex/iftex.sty
+Package: iftex 2026/11/17 v1.0h TeX engine tests
+) (c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/base/fontenc.sty
+Package: fontenc 2026-07-31 v2.2a Standard LaTeX package
+) (c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/base/inputenc.sty
+Package: inputenc 2024/02/08 v1.3d Input encoding file
+\inpenc@prehook=\toks22
+\inpenc@posthook=\toks23
+) (c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/base/textcomp.sty
+Package: textcomp 2024/04/24 v2.1b Standard LaTeX package
+) (c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/lm/lmodern.sty
+Package: lmodern 2015/05/01 v1.6.1 Latin Modern Fonts
+LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
+(Font)                  OT1/cmr/m/n --> OT1/lmr/m/n on input line 22.
+LaTeX Font Info:    Overwriting symbol font `letters' in version `normal'
+(Font)                  OML/cmm/m/it --> OML/lmm/m/it on input line 23.
+LaTeX Font Info:    Overwriting symbol font `symbols' in version `normal'
+(Font)                  OMS/cmsy/m/n --> OMS/lmsy/m/n on input line 24.
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `normal'
+(Font)                  OMX/cmex/m/n --> OMX/lmex/m/n on input line 25.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
+(Font)                  OT1/cmr/bx/n --> OT1/lmr/bx/n on input line 26.
+LaTeX Font Info:    Overwriting symbol font `letters' in version `bold'
+(Font)                  OML/cmm/b/it --> OML/lmm/b/it on input line 27.
+LaTeX Font Info:    Overwriting symbol font `symbols' in version `bold'
+(Font)                  OMS/cmsy/b/n --> OMS/lmsy/b/n on input line 28.
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
+(Font)                  OMX/cmex/m/n --> OMX/lmex/m/n on input line 29.
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
+(Font)                  OT1/cmr/bx/n --> OT1/lmr/bx/n on input line 31.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
+(Font)                  OT1/cmss/m/n --> OT1/lmss/m/n on input line 32.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
+(Font)                  OT1/cmr/m/it --> OT1/lmr/m/it on input line 33.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
+(Font)                  OT1/cmtt/m/n --> OT1/lmtt/m/n on input line 34.
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
+(Font)                  OT1/cmr/bx/n --> OT1/lmr/bx/n on input line 35.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
+(Font)                  OT1/cmss/bx/n --> OT1/lmss/bx/n on input line 36.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
+(Font)                  OT1/cmr/bx/it --> OT1/lmr/bx/it on input line 37.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
+(Font)                  OT1/cmtt/m/n --> OT1/lmtt/m/n on input line 38.
+) (c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/xcolor/xcolor.sty
+Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
+(c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 274.
+(c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics-def/pdftex.def
+File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
+) (c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
+Package xcolor Info: Model `RGB' extended on input line 1365.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1367.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1368.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
+) (c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/geometry/geometry.sty
+Package: geometry 2026/11/24 v6.3a Page Geometry
+(c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/keyval.sty
+Package: keyval 2026-06-01 v1.15 key=value parser (DPC)
+\KV@toks@=\toks24
+) (c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/iftex/ifvtex.sty
+Package: ifvtex 2026/10/27 v1.7 ifvtex compatibility package
+)
+\Gm@cnth=\count296
+\Gm@cntv=\count297
+\c@Gm@tempcnt=\count298
+\Gm@bindingoffset=\dimen160
+\Gm@wd@mp=\dimen161
+\Gm@odd@mp=\dimen162
+\Gm@even@mp=\dimen163
+\Gm@layoutwidth=\dimen164
+\Gm@layoutheight=\dimen165
+\Gm@layouthoffset=\dimen166
+\Gm@layoutvoffset=\dimen167
+\Gm@dimlist=\toks25
+) (c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/fancyvrb/fancyvrb.sty
+Package: fancyvrb 2026/12/01 5.0 verbatim text (tvz,hv)
+\c@FV@Env=\count299
+\FV@CodeLineNo=\count300
+\FV@InFile=\read2
+\FV@TabBox=\box55
+\c@FancyVerbLine=\count301
+\FV@StepNumber=\count302
+\FV@OutFile=\write3
+) (c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/framed/framed.sty
+Package: framed 2011/10/22 v 0.96: framed or shaded text with page breaks
+\OuterFrameSep=\skip55
+\fb@frw=\dimen168
+\fb@frh=\dimen169
+\FrameRule=\dimen170
+\FrameSep=\dimen171
+) (c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/tools/longtable.sty
+Package: longtable 2026-10-05 v4.28 Multi-page Table package (DPC)
+\LTleft=\skip56
+\LTright=\skip57
+\LTpre=\skip58
+\LTpost=\skip59
+\LTchunksize=\count303
+\LTcapwidth=\dimen172
+\LT@head=\box56
+\LT@firsthead=\box57
+\LT@foot=\box58
+\LT@lastfoot=\box59
+\LT@gbox=\box60
+\LT@cols=\count304
+\LT@rows=\count305
+\c@LT@tables=\count306
+\c@LT@chunks=\count307
+\LT@p@ftn=\toks26
+) (c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/booktabs/booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen173
+\lightrulewidth=\dimen174
+\cmidrulewidth=\dimen175
+\belowrulesep=\dimen176
+\belowbottomsep=\dimen177
+\aboverulesep=\dimen178
+\abovetopsep=\dimen179
+\cmidrulesep=\dimen180
+\cmidrulekern=\dimen181
+\defaultaddspace=\dimen182
+\@cmidla=\count308
+\@cmidlb=\count309
+\@aboverulesep=\dimen183
+\@belowrulesep=\dimen184
+\@thisruleclass=\count310
+\@lastruleclass=\count311
+\@thisrulewidth=\dimen185
+) (c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/tools/array.sty
+Package: array 2026/06/26 v2.7b Tabular extension package (FMi)
+\col@sep=\dimen186
+\ar@mcellbox=\box61
+\extrarowheight=\dimen187
+\NC@list=\toks27
+\extratabsurround=\skip60
+\backup@length=\skip61
+\ar@cellbox=\box62
+) (c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/tools/calc.sty
+Package: calc 2025/03/01 v4.3b Infix arithmetic (KKT,FJ)
+\calc@Acount=\count312
+\calc@Bcount=\count313
+\calc@Adimen=\dimen188
+\calc@Bdimen=\dimen189
+\calc@Askip=\skip62
+\calc@Bskip=\skip63
+LaTeX Info: Redefining \setlength on input line 86.
+LaTeX Info: Redefining \addtolength on input line 87.
+\calc@Ccount=\count314
+\calc@Cskip=\skip64
+) (c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/etoolbox/etoolbox.sty
+Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count315
+) (c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/mdwtools/footnote.sty
+Package: footnote 1997/01/28 1.13 Save footnotes around boxes
+\fn@notes=\box63
+\fn@width=\dimen190
+) (c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2026-06-26 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+(c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2026-05-17 v1.4h Standard LaTeX Graphics (DPC,SPQR)
+(c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+) (c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 106.
+)
+\Gin@req@height=\dimen191
+\Gin@req@width=\dimen192
+)
+\cslhangindent=\skip65
+\csllabelwidth=\skip66
+(c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/float/float.sty
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count316
+\float@exts=\toks28
+\float@box=\box64
+\@float@everytoks=\toks29
+\@floatcapt=\box65
+) (c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/caption/caption.sty
+Package: caption 2023/08/05 v3.6o Customizing captions (AR)
+(c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/caption/caption3.sty
+Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
+\caption@tempdima=\dimen193
+\captionmargin=\dimen194
+\caption@leftmargin=\dimen195
+\caption@rightmargin=\dimen196
+\caption@width=\dimen197
+\caption@indent=\dimen198
+\caption@parindent=\dimen199
+\caption@hangindent=\dimen256
+Package caption Info: Standard document class detected.
+)
+\c@caption@flags=\count317
+\c@continuedfloat=\count318
+Package caption Info: float package is loaded.
+Package caption Info: longtable package is loaded.
+(c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/caption/ltcaption.sty
+Package: ltcaption 2021/01/08 v1.4c longtable captions (AR)
+)) (c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/bookmark/bookmark.sty
+Package: bookmark 2026-10-17 v1.33 PDF bookmarks (HO)
+(c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/hyperref.sty
+Package: hyperref 2026-12-01 v7.01u Hypertext links for LaTeX
+(c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+) (c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+) (c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+(c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+) (c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+Package: pdftexcmds 2026-10-28 v0.34 Utility functions of pdfTeX for LuaTeX (HO)
+(c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+)) (c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hycolor/hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+) (c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/nameref/nameref.sty
+Package: nameref 2026-11-03 v2.60 Cross-referencing by name of section
+(c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/refcount/refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+) (c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+Package: gettitlestring 2026/10/27 v1.6a Cleanup title references (HO)
+(c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+Package: kvoptions 2026-10-27 v3.17 Key value format for package options (HO)
+))
+\c@section@level=\count319
+) (c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/stringenc/stringenc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO)
+)
+\@linkdim=\dimen257
+\Hy@linkcounter=\count320
+\Hy@pagecounter=\count321
+(c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/pd1enc.def
+File: pd1enc.def 2026-12-01 v7.01u Hyperref: PDFDocEncoding definition (HO)
+Now handling font encoding PD1 ...
+... no UTF-8 mapping file for font encoding PD1
+) (c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/intcalc/intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+\Hy@SavedSpaceFactor=\count322
+(c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/puenc.def
+File: puenc.def 2026-12-01 v7.01u Hyperref: PDF Unicode definition (HO)
+Now handling font encoding PU ...
+... no UTF-8 mapping file for font encoding PU
+)
+Package hyperref Info: Option `unicode' set `true' on input line 4069.
+Package hyperref Info: Hyper figures OFF on input line 4198.
+Package hyperref Info: Link nesting OFF on input line 4203.
+Package hyperref Info: Hyper index ON on input line 4206.
+Package hyperref Info: Plain pages OFF on input line 4213.
+Package hyperref Info: Backreferencing OFF on input line 4218.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4465.
+\c@Hy@tempcnt=\count323
+(c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/url/url.sty
+\Urlmuskip=\muskip18
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+LaTeX Info: Redefining \url on input line 4807.
+\XeTeXLinkMargin=\dimen258
+(c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/bitset/bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+(c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO)
+))
+\Fld@menulength=\count324
+\Field@Width=\dimen259
+\Fld@charsize=\dimen260
+Package hyperref Info: Hyper figures OFF on input line 6093.
+Package hyperref Info: Link nesting OFF on input line 6098.
+Package hyperref Info: Hyper index ON on input line 6101.
+Package hyperref Info: backreferencing OFF on input line 6108.
+Package hyperref Info: Link coloring OFF on input line 6113.
+Package hyperref Info: Link coloring with OCG OFF on input line 6118.
+Package hyperref Info: PDF/A mode OFF on input line 6123.
+\Hy@abspage=\count325
+\c@Item=\count326
+\c@Hfootnote=\count327
+)
+Package hyperref Info: Driver (autodetected): hpdftex.
+(c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/hpdftex.def
+File: hpdftex.def 2026-12-01 v7.01u Hyperref driver for pdfTeX
+\Fld@listcount=\count328
+\c@bookmark@seq@number=\count329
+(c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
+(c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 284.
+)
+\Hy@SectionHShift=\skip67
+) (c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def
+File: l3backend-pdftex.def 2026-11-26 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count330
+) (c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/bookmark/bkm-pdftex.def
+File: bkm-pdftex.def 2026-10-17 v1.33 bookmark driver for pdfTeX (HO)
+\BKM@id=\count331
+))
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 169.
+(c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/lm/t1lmr.fd
+File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+) (./ForageModv03_Supplementary-Analyses.aux)
+\openout1 = `ForageModv03_Supplementary-Analyses.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 169.
+LaTeX Font Info:    ... okay on input line 169.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 169.
+LaTeX Font Info:    ... okay on input line 169.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 169.
+LaTeX Font Info:    ... okay on input line 169.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 169.
+LaTeX Font Info:    ... okay on input line 169.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 169.
+LaTeX Font Info:    ... okay on input line 169.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 169.
+LaTeX Font Info:    ... okay on input line 169.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 169.
+LaTeX Font Info:    ... okay on input line 169.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 169.
+LaTeX Font Info:    ... okay on input line 169.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 169.
+LaTeX Font Info:    ... okay on input line 169.
+(c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
+(c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
+))
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+*geometry* verbose mode - [ preamble ] result:
+* driver: pdftex
+* paper: <default>
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: 
+* h-part:(L,W,R)=(72.26999pt, 469.75502pt, 72.26999pt)
+* v-part:(T,H,B)=(72.26999pt, 650.43001pt, 72.26999pt)
+* \paperwidth=614.295pt
+* \paperheight=794.96999pt
+* \textwidth=469.75502pt
+* \textheight=650.43001pt
+* \oddsidemargin=0.0pt
+* \evensidemargin=0.0pt
+* \topmargin=-37.0pt
+* \headheight=12.0pt
+* \headsep=25.0pt
+* \topskip=10.0pt
+* \footskip=30.0pt
+* \marginparwidth=65.0pt
+* \marginparsep=11.0pt
+* \columnsep=10.0pt
+* \skip\footins=9.0pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: hyperref package is loaded.
+Package caption Info: End \AtBeginDocument code.
+Package hyperref Info: Link coloring OFF on input line 169.
+(./ForageModv03_Supplementary-Analyses.toc
+LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 3.
+(c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/lm/ot1lmr.fd
+File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 3.
+(c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/lm/omllmm.fd
+File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 3.
+(c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/lm/omslmsy.fd
+File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 3.
+(c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/lm/omxlmex.fd
+File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10> on input line 3.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <7> on input line 3.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <5> on input line 3.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 3.
+(c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 3.
+(c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+) [1
+
+{c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}])
+\tf@toc=\write4
+\openout4 = `ForageModv03_Supplementary-Analyses.toc'.
+
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 183.
+(c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/lm/t1lmtt.fd
+File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <10> not available
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 184.
+LaTeX Font Info:    Trying to load font information for TS1+lmtt on input line 186.
+(c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/lm/ts1lmtt.fd
+File: ts1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+<ForageModv03_Supplementary-Analyses_files/figure-latex/population-1-1.png, id=66, 578.16pt x 505.89pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/population-1-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/population-1-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/population-1-1.png  used on input line 211.
+(pdftex.def)             Requested size: 469.75385pt x 411.0346pt.
+[2{c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc}]
+Overfull \hbox (18.49356pt too wide) detected at line 222
+[]\T1/lmtt/m/n/10 reg.data []=[] data []\T1/lmtt/b/n/10 %>%[] []filter[]\T1/lmtt/m/n/10 (ticks []\T1/lmtt/b/n/10 ==[] []\T1/lmtt/m/n/10 3950[]) []\T1/lmtt/b/n/10 %>%[] []filter[]\T1/lmtt/m/n/10 ([]\TS1/lmtt/m/n/10 `[][]\T1/lmtt/m/n/10 veg-cycle-start[][]\TS1/lmtt/m/n/10 `[] []\T1/lmtt/b/n/10 ==[] []\T1/lmtt/m/n/10 "[][]\T1/lmtt/b/n/10 \"[][]\T1/lmtt/m/n/10 unproductive[][]\T1/lmtt/b/n/10 \"[][]\T1/lmtt/m/n/10 "[]) 
+ []
+
+[3 <./ForageModv03_Supplementary-Analyses_files/figure-latex/population-1-1.png (PNG copy)>]
+Overfull \hbox (97.24333pt too wide) detected at line 245
+[]\T1/lmtt/m/n/10 model1 []=[] []\T1/lmtt/b/n/10 glm[]\T1/lmtt/m/n/10 (pop.density []\T1/lmtt/b/n/10 ~[] \T1/lmtt/m/n/10 ., []data  =[] reg.data[,[]\T1/lmtt/b/n/10 c[]\T1/lmtt/m/n/10 ([]"pop.density"[], parameters[[]\T1/lmtt/b/n/10 c[]\T1/lmtt/m/n/10 ([]1[],[]3[][]\T1/lmtt/b/n/10 :[][]\T1/lmtt/m/n/10 7[])])], []family =[] []"poisson"[]) 
+ []
+
+<ForageModv03_Supplementary-Analyses_files/figure-latex/population-2-1.png, id=107, 578.16pt x 361.35pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/population-2-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/population-2-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/population-2-1.png  used on input line 250.
+(pdftex.def)             Requested size: 469.75385pt x 293.59616pt.
+<ForageModv03_Supplementary-Analyses_files/figure-latex/population-2-2.png, id=108, 578.16pt x 361.35pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/population-2-2.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/population-2-2.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/population-2-2.png  used on input line 252.
+(pdftex.def)             Requested size: 469.75385pt x 293.59616pt.
+[4 <./ForageModv03_Supplementary-Analyses_files/figure-latex/population-2-1.png>]
+<ForageModv03_Supplementary-Analyses_files/figure-latex/population-2-3.png, id=117, 578.16pt x 361.35pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/population-2-3.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/population-2-3.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/population-2-3.png  used on input line 254.
+(pdftex.def)             Requested size: 469.75385pt x 293.59616pt.
+<ForageModv03_Supplementary-Analyses_files/figure-latex/population-2-4.png, id=118, 578.16pt x 361.35pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/population-2-4.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/population-2-4.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/population-2-4.png  used on input line 256.
+(pdftex.def)             Requested size: 469.75385pt x 293.59616pt.
+[5 <./ForageModv03_Supplementary-Analyses_files/figure-latex/population-2-2.png> <./ForageModv03_Supplementary-Analyses_files/figure-latex/population-2-3.png>]
+<ForageModv03_Supplementary-Analyses_files/figure-latex/population-2-5.png, id=125, 578.16pt x 361.35pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/population-2-5.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/population-2-5.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/population-2-5.png  used on input line 275.
+(pdftex.def)             Requested size: 469.75385pt x 293.59616pt.
+[6 <./ForageModv03_Supplementary-Analyses_files/figure-latex/population-2-4.png>]
+<ForageModv03_Supplementary-Analyses_files/figure-latex/population-change-over-time-2-1.png, id=134, 578.16pt x 361.35pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/population-change-over-time-2-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/population-change-over-time-2-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/population-change-over-time-2-1.png  used on input line 283.
+(pdftex.def)             Requested size: 469.75385pt x 293.59616pt.
+[7 <./ForageModv03_Supplementary-Analyses_files/figure-latex/population-2-5.png>]
+Overfull \hbox (23.74355pt too wide) detected at line 310
+[]          []\T1/lmtt/b/n/10 cor.test[]\T1/lmtt/m/n/10 (.data[[x_col]], .data[[y_col]], []method =[] []"kendall"[], []exact =[] []FALSE[])[]\T1/lmtt/b/n/10 $[]\T1/lmtt/m/n/10 p.value, 
+ []
+
+[8 <./ForageModv03_Supplementary-Analyses_files/figure-latex/population-change-over-time-2-1.png>]
+<ForageModv03_Supplementary-Analyses_files/figure-latex/pop-dens-forageable-1-1.png, id=160, 578.16pt x 433.62pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/pop-dens-forageable-1-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/pop-dens-forageable-1-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/pop-dens-forageable-1-1.png  used on input line 339.
+(pdftex.def)             Requested size: 469.75385pt x 352.31538pt.
+[9]
+<ForageModv03_Supplementary-Analyses_files/figure-latex/pop-density-correlations-1-1.png, id=181, 578.16pt x 433.62pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/pop-density-correlations-1-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/pop-density-correlations-1-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/pop-density-correlations-1-1.png  used on input line 350.
+(pdftex.def)             Requested size: 469.75385pt x 352.31538pt.
+[10 <./ForageModv03_Supplementary-Analyses_files/figure-latex/pop-dens-forageable-1-1.png>]
+<ForageModv03_Supplementary-Analyses_files/figure-latex/burning-probs-over-model-run-1.png, id=189, 578.16pt x 505.89pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/burning-probs-over-model-run-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/burning-probs-over-model-run-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/burning-probs-over-model-run-1.png  used on input line 363.
+(pdftex.def)             Requested size: 469.75385pt x 411.0346pt.
+[11 <./ForageModv03_Supplementary-Analyses_files/figure-latex/pop-density-correlations-1-1.png>]
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <8> on input line 370.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <6> on input line 370.
+
+Overfull \hbox (107.7433pt too wide) detected at line 403
+[]  []\T1/lmtt/b/n/10 geom_line[]\T1/lmtt/m/n/10 ([]data =[] df_pred []\T1/lmtt/b/n/10 %>%[] []filter[]\T1/lmtt/m/n/10 (exp []\T1/lmtt/b/n/10 %in%[] \T1/lmtt/m/n/10 sample), []\T1/lmtt/b/n/10 aes[]\T1/lmtt/m/n/10 ([]y =[] pred), []linetype =[] []"dashed"[], []color =[] []"black"[]) []\T1/lmtt/b/n/10 +[] 
+ []
+
+[12 <./ForageModv03_Supplementary-Analyses_files/figure-latex/burning-probs-over-model-run-1.png>]
+<ForageModv03_Supplementary-Analyses_files/figure-latex/burning-probability-fitting-curves-1.png, id=211, 578.16pt x 289.08pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/burning-probability-fitting-curves-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/burning-probability-fitting-curves-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/burning-probability-fitting-curves-1.png  used on input line 411.
+(pdftex.def)             Requested size: 469.75385pt x 234.8769pt.
+[13 <./ForageModv03_Supplementary-Analyses_files/figure-latex/burning-probability-fitting-curves-1.png (PNG copy)>]
+Overfull \hbox (112.99329pt too wide) detected at line 441
+[]\T1/lmtt/m/n/10 k.reg.data []=[] fits []\T1/lmtt/b/n/10 %>%[] []filter[]\T1/lmtt/m/n/10 ([]\T1/lmtt/b/n/10 ![]\T1/lmtt/m/n/10 (K []\T1/lmtt/b/n/10 %in%[] \T1/lmtt/m/n/10 outliers)) []\T1/lmtt/b/n/10 %>%[] \T1/lmtt/m/n/10 dplyr[]\T1/lmtt/b/n/10 ::[][]select[]\T1/lmtt/m/n/10 ([]\T1/lmtt/b/n/10 c[]\T1/lmtt/m/n/10 ([]"K"[], []"exp"[], reg.parameters)) []\T1/lmtt/b/n/10 %>%[] []na.omit[]\T1/lmtt/m/n/10 () 
+ []
+
+
+Overfull \hbox (443.74232pt too wide) detected at line 443
+[]\T1/lmtt/m/n/10 art_K []=[] ARTool[]\T1/lmtt/b/n/10 ::[][]art[]\T1/lmtt/m/n/10 (K []\T1/lmtt/b/n/10 ~[] \T1/lmtt/m/n/10 cycle_duration []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 veg_distribution []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 veg_cycle_start []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 burn_cost []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 burn_veg_type_threshold []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 burnt_neighbor_limit []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 movement_model , []data =[] k.reg.data) 
+ []
+
+<ForageModv03_Supplementary-Analyses_files/figure-latex/burn-cost-comparisons-bp-1.png, id=246, 578.16pt x 289.08pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/burn-cost-comparisons-bp-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/burn-cost-comparisons-bp-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/burn-cost-comparisons-bp-1.png  used on input line 479.
+(pdftex.def)             Requested size: 469.75385pt x 234.8769pt.
+[14{c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}{c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc}]
+Overfull \hbox (133.99323pt too wide) detected at line 495
+[]\T1/lmtt/m/n/10 r.reg.data []=[] fits []\T1/lmtt/b/n/10 %>%[] []filter[]\T1/lmtt/m/n/10 ([]\T1/lmtt/b/n/10 ![]\T1/lmtt/m/n/10 (r []\T1/lmtt/b/n/10 %in%[] \T1/lmtt/m/n/10 outliers)) []\T1/lmtt/b/n/10 %>%[] \T1/lmtt/m/n/10 dplyr[]\T1/lmtt/b/n/10 ::[][]select[]\T1/lmtt/m/n/10 ([]\T1/lmtt/b/n/10 c[]\T1/lmtt/m/n/10 ([]"r"[], []"exp"[], reg.parameters)) []\T1/lmtt/b/n/10 %>%[] []na.omit[]\T1/lmtt/m/n/10 () []\T1/lmtt/b/n/10 %>%[] 
+ []
+
+
+Overfull \hbox (443.74232pt too wide) detected at line 498
+[]\T1/lmtt/m/n/10 art_r []=[] ARTool[]\T1/lmtt/b/n/10 ::[][]art[]\T1/lmtt/m/n/10 (r []\T1/lmtt/b/n/10 ~[] \T1/lmtt/m/n/10 cycle_duration []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 veg_distribution []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 veg_cycle_start []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 burn_cost []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 burn_veg_type_threshold []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 burnt_neighbor_limit []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 movement_model , []data =[] r.reg.data) 
+ []
+
+[15 <./ForageModv03_Supplementary-Analyses_files/figure-latex/burn-cost-comparisons-bp-1.png>]
+<ForageModv03_Supplementary-Analyses_files/figure-latex/burning-probability-art-anova-r-1.png, id=298, 578.16pt x 289.08pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/burning-probability-art-anova-r-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/burning-probability-art-anova-r-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/burning-probability-art-anova-r-1.png  used on input line 530.
+(pdftex.def)             Requested size: 469.75385pt x 234.8769pt.
+[16 <./ForageModv03_Supplementary-Analyses_files/figure-latex/burning-probability-art-anova-r-1.png>]
+<ForageModv03_Supplementary-Analyses_files/figure-latex/bp-and-other-outputs-1-1.png, id=310, 578.16pt x 433.62pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/bp-and-other-outputs-1-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/bp-and-other-outputs-1-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/bp-and-other-outputs-1-1.png  used on input line 575.
+(pdftex.def)             Requested size: 469.75385pt x 352.31538pt.
+[17 <./ForageModv03_Supplementary-Analyses_files/figure-latex/bp-and-other-outputs-1-1.png (PNG copy)>]
+<ForageModv03_Supplementary-Analyses_files/figure-latex/bp-and-other-outputs-4-1.png, id=317, 578.16pt x 433.62pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/bp-and-other-outputs-4-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/bp-and-other-outputs-4-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/bp-and-other-outputs-4-1.png  used on input line 598.
+(pdftex.def)             Requested size: 469.75385pt x 352.31538pt.
+<ForageModv03_Supplementary-Analyses_files/figure-latex/bp-and-other-outputs-5-1.png, id=319, 578.16pt x 433.62pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/bp-and-other-outputs-5-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/bp-and-other-outputs-5-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/bp-and-other-outputs-5-1.png  used on input line 617.
+(pdftex.def)             Requested size: 469.75385pt x 352.31538pt.
+[18 <./ForageModv03_Supplementary-Analyses_files/figure-latex/bp-and-other-outputs-4-1.png>]
+<ForageModv03_Supplementary-Analyses_files/figure-latex/high-cost-burning-1-1.png, id=327, 433.62pt x 216.81pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/high-cost-burning-1-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/high-cost-burning-1-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/high-cost-burning-1-1.png  used on input line 632.
+(pdftex.def)             Requested size: 433.63878pt x 216.81938pt.
+[19 <./ForageModv03_Supplementary-Analyses_files/figure-latex/bp-and-other-outputs-5-1.png>]
+Overfull \hbox (275.74281pt too wide) detected at line 641
+[][]\T1/lmtt/b/n/10 length[]\T1/lmtt/m/n/10 ([]\T1/lmtt/b/n/10 unique[]\T1/lmtt/m/n/10 ((fits []\T1/lmtt/b/n/10 %>%[] []filter[]\T1/lmtt/m/n/10 (burn_cost []\T1/lmtt/b/n/10 ==[] []\T1/lmtt/m/n/10 300[]) []\T1/lmtt/b/n/10 %>%[] []filter[]\T1/lmtt/m/n/10 (mean.burn.prob []\T1/lmtt/b/n/10 <[] []\T1/lmtt/m/n/10 0[]))[]\T1/lmtt/b/n/10 $[]\T1/lmtt/m/n/10 exp))[]\T1/lmtt/b/n/10 /[][]length[]\T1/lmtt/m/n/10 ([]\T1/lmtt/b/n/10 unique[]\T1/lmtt/m/n/10 ((fits []\T1/lmtt/b/n/10 %>%[] []filter[]\T1/lmtt/m/n/10 (burn_cost []\T1/lmtt/b/n/10 ==[] []\T1/lmtt/m/n/10 300[]))[]\T1/lmtt/b/n/10 $[]\T1/lmtt/m/n/10 exp)) 
+ []
+
+<ForageModv03_Supplementary-Analyses_files/figure-latex/high-cost-burning-3-1.png, id=336, 361.35pt x 216.81pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/high-cost-burning-3-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/high-cost-burning-3-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/high-cost-burning-3-1.png  used on input line 653.
+(pdftex.def)             Requested size: 361.36566pt x 216.81938pt.
+[20 <./ForageModv03_Supplementary-Analyses_files/figure-latex/high-cost-burning-1-1.png> <./ForageModv03_Supplementary-Analyses_files/figure-latex/high-cost-burning-3-1.png>]
+<ForageModv03_Supplementary-Analyses_files/figure-latex/burnt-landscape-proportions-plots-1.png, id=347, 578.16pt x 578.16pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/burnt-landscape-proportions-plots-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/burnt-landscape-proportions-plots-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/burnt-landscape-proportions-plots-1.png  used on input line 666.
+(pdftex.def)             Requested size: 469.75385pt x 469.75385pt.
+[21 <./ForageModv03_Supplementary-Analyses_files/figure-latex/burnt-landscape-proportions-plots-1.png>]
+Overfull \hbox (13.24358pt too wide) detected at line 681
+[]\T1/lmtt/m/n/10 f_main []<-[] []\T1/lmtt/b/n/10 as.formula[]\T1/lmtt/m/n/10 ([]\T1/lmtt/b/n/10 paste[]\T1/lmtt/m/n/10 ([]"burnt ~"[], []\T1/lmtt/b/n/10 paste[]\T1/lmtt/m/n/10 ([]\T1/lmtt/b/n/10 sprintf[]\T1/lmtt/m/n/10 ([]"\TS1/lmtt/m/n/10 `\T1/lmtt/m/n/10 %s\TS1/lmtt/m/n/10 `\T1/lmtt/m/n/10 "[], parameters), []collapse =[] []" + "[]))) 
+ []
+
+
+Overfull \hbox (55.24345pt too wide) in paragraph at lines 716--716
+[]\T1/lmtt/m/n/10 ##     `movement-model` + `cycle-duration`:`veg-cycle-start` + `cycle-duration`:`veg-distribution` +[] 
+ []
+
+
+Overfull \hbox (49.99347pt too wide) in paragraph at lines 716--716
+[]\T1/lmtt/m/n/10 ##     `burnt-neighbor-limit`:`burn-veg-type-threshold` + `burnt-neighbor-limit`:`movement-model` +[] 
+ []
+
+[22]
+Overfull \hbox (107.68356pt too wide) in paragraph at lines 771--832
+[][] 
+ []
+
+[23] [24]
+<ForageModv03_Supplementary-Analyses_files/figure-latex/veg-0-regressions-3-1.png, id=439, 578.16pt x 361.35pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/veg-0-regressions-3-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/veg-0-regressions-3-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/veg-0-regressions-3-1.png  used on input line 871.
+(pdftex.def)             Requested size: 469.75385pt x 293.59616pt.
+[25 <./ForageModv03_Supplementary-Analyses_files/figure-latex/veg-0-regressions-3-1.png>]
+Overfull \hbox (469.99225pt too wide) detected at line 900
+[]\T1/lmtt/m/n/10 art_vc []=[] ARTool[]\T1/lmtt/b/n/10 ::[][]art[]\T1/lmtt/m/n/10 (morans.i []\T1/lmtt/b/n/10 ~[] \T1/lmtt/m/n/10 veg_cycle_start []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 cycle_duration []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 veg_distribution []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 burn_cost []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 burn_veg_type_threshold []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 burnt_neighbor_limit []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 movement_model, []data =[] reg_data) 
+ []
+
+
+Overfull \hbox (40.31696pt too wide) in paragraph at lines 913--940
+[][] 
+ []
+
+[26]
+<ForageModv03_Supplementary-Analyses_files/figure-latex/morans-i-regression-3-1.png, id=477, 578.16pt x 289.08pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/morans-i-regression-3-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/morans-i-regression-3-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/morans-i-regression-3-1.png  used on input line 1015.
+(pdftex.def)             Requested size: 469.75385pt x 234.8769pt.
+[27]
+<ForageModv03_Supplementary-Analyses_files/figure-latex/morans-i-by-burn-limits-1.png, id=483, 614.295pt x 361.35pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/morans-i-by-burn-limits-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/morans-i-by-burn-limits-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/morans-i-by-burn-limits-1.png  used on input line 1026.
+(pdftex.def)             Requested size: 469.75604pt x 276.32709pt.
+[28 <./ForageModv03_Supplementary-Analyses_files/figure-latex/morans-i-regression-3-1.png (PNG copy)>]
+<ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-change-1.png, id=490, 578.16pt x 289.08pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-change-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-change-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-change-1.png  used on input line 1041.
+(pdftex.def)             Requested size: 469.75385pt x 234.8769pt.
+[29 <./ForageModv03_Supplementary-Analyses_files/figure-latex/morans-i-by-burn-limits-1.png (PNG copy)>]
+<ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-distribution-1.png, id=496, 578.16pt x 289.08pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-distribution-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-distribution-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-distribution-1.png  used on input line 1050.
+(pdftex.def)             Requested size: 469.75385pt x 234.8769pt.
+[30 <./ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-change-1.png (PNG copy)> <./ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-distribution-1.png>]
+<ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-viz-1.png, id=505, 578.16pt x 216.81pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-viz-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-viz-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-viz-1.png  used on input line 1082.
+(pdftex.def)             Requested size: 469.75385pt x 176.15768pt.
+
+Overfull \hbox (286.24278pt too wide) detected at line 1105
+[]\T1/lmtt/m/n/10 art_vd []=[] ARTool[]\T1/lmtt/b/n/10 ::[][]art[]\T1/lmtt/m/n/10 (peak_tick []\T1/lmtt/b/n/10 ~[] \T1/lmtt/m/n/10 cycle_duration []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 veg_distribution []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 burn_cost []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 burn_veg_type_threshold []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 burnt_neighbor_limit, []data =[] fits_rw) 
+ []
+
+[31 <./ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-viz-1.png (PNG copy)>]
+Overfull \hbox (291.49277pt too wide) detected at line 1131
+[]\T1/lmtt/m/n/10 art_pv []=[] ARTool[]\T1/lmtt/b/n/10 ::[][]art[]\T1/lmtt/m/n/10 (peak_value []\T1/lmtt/b/n/10 ~[] \T1/lmtt/m/n/10 cycle_duration []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 veg_distribution []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 burn_cost []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 burn_veg_type_threshold []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 burnt_neighbor_limit, []data =[] fits_rw) 
+ []
+
+
+Overfull \hbox (286.24278pt too wide) detected at line 1153
+[]\T1/lmtt/m/n/10 art_ev []=[] ARTool[]\T1/lmtt/b/n/10 ::[][]art[]\T1/lmtt/m/n/10 (end_value []\T1/lmtt/b/n/10 ~[] \T1/lmtt/m/n/10 cycle_duration []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 veg_distribution []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 burn_cost []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 burn_veg_type_threshold []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 burnt_neighbor_limit, []data =[] fits_rw) 
+ []
+
+
+Overfull \hbox (12.53899pt too wide) in paragraph at lines 1165--1184
+[][] 
+ []
+
+[32]
+Overfull \hbox (10.46619pt too wide) in paragraph at lines 1217--1228
+[][] 
+ []
+
+<ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-art-anova-post-hoc-1-1.png, id=572, 578.16pt x 216.81pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-art-anova-post-hoc-1-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-art-anova-post-hoc-1-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-art-anova-post-hoc-1-1.png  used on input line 1239.
+(pdftex.def)             Requested size: 469.75385pt x 176.15768pt.
+[33 <./ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-art-anova-post-hoc-1-1.png>]
+<ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-art-anova-post-hoc-2-1.png, id=585, 578.16pt x 216.81pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-art-anova-post-hoc-2-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-art-anova-post-hoc-2-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-art-anova-post-hoc-2-1.png  used on input line 1281.
+(pdftex.def)             Requested size: 469.75385pt x 176.15768pt.
+
+Overfull \hbox (13.24358pt too wide) detected at line 1335
+[]  []\T1/lmtt/b/n/10 geom_boxplot[]\T1/lmtt/m/n/10 ([]\T1/lmtt/b/n/10 aes[]\T1/lmtt/m/n/10 ([]x =[] burnt_neighbor_limit, []y =[] end_value, []group =[] burnt_neighbor_limit)) []\T1/lmtt/b/n/10 +[] 
+ []
+
+<ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-art-anova-post-hoc-3-1.png, id=587, 578.16pt x 289.08pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-art-anova-post-hoc-3-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-art-anova-post-hoc-3-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-art-anova-post-hoc-3-1.png  used on input line 1342.
+(pdftex.def)             Requested size: 469.75385pt x 234.8769pt.
+[34 <./ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-art-anova-post-hoc-2-1.png>]
+<ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-dw-viz-1.png, id=602, 578.16pt x 216.81pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-dw-viz-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-dw-viz-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-dw-viz-1.png  used on input line 1374.
+(pdftex.def)             Requested size: 469.75385pt x 176.15768pt.
+[35 <./ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-art-anova-post-hoc-3-1.png>]
+Overfull \hbox (286.24278pt too wide) detected at line 1397
+[]\T1/lmtt/m/n/10 art_vd []=[] ARTool[]\T1/lmtt/b/n/10 ::[][]art[]\T1/lmtt/m/n/10 (peak_tick []\T1/lmtt/b/n/10 ~[] \T1/lmtt/m/n/10 cycle_duration []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 veg_distribution []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 burn_cost []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 burn_veg_type_threshold []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 burnt_neighbor_limit, []data =[] fits_dw) 
+ []
+
+
+Overfull \hbox (291.49277pt too wide) detected at line 1423
+[]\T1/lmtt/m/n/10 art_pv []=[] ARTool[]\T1/lmtt/b/n/10 ::[][]art[]\T1/lmtt/m/n/10 (peak_value []\T1/lmtt/b/n/10 ~[] \T1/lmtt/m/n/10 cycle_duration []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 veg_distribution []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 burn_cost []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 burn_veg_type_threshold []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 burnt_neighbor_limit, []data =[] fits_dw) 
+ []
+
+[36 <./ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-dw-viz-1.png (PNG copy)>]
+Overfull \hbox (286.24278pt too wide) detected at line 1449
+[]\T1/lmtt/m/n/10 art_ev []=[] ARTool[]\T1/lmtt/b/n/10 ::[][]art[]\T1/lmtt/m/n/10 (end_value []\T1/lmtt/b/n/10 ~[] \T1/lmtt/m/n/10 cycle_duration []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 veg_distribution []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 burn_cost []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 burn_veg_type_threshold []\T1/lmtt/b/n/10 *[] \T1/lmtt/m/n/10 burnt_neighbor_limit, []data =[] fits_dw) 
+ []
+
+
+Overfull \hbox (12.53899pt too wide) in paragraph at lines 1461--1480
+[][] 
+ []
+
+
+Overfull \hbox (4.35533pt too wide) in paragraph at lines 1513--1524
+[][] 
+ []
+
+<ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-dw-art-anova-post-hoc-1-1.png, id=656, 578.16pt x 216.81pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-dw-art-anova-post-hoc-1-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-dw-art-anova-post-hoc-1-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-dw-art-anova-post-hoc-1-1.png  used on input line 1535.
+(pdftex.def)             Requested size: 469.75385pt x 176.15768pt.
+[37]
+Overfull \hbox (4.35533pt too wide) in paragraph at lines 1574--1585
+[][] 
+ []
+
+<ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-d-art-anova-post-hoc-2-1.png, id=681, 578.16pt x 216.81pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-d-art-anova-post-hoc-2-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-d-art-anova-post-hoc-2-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-d-art-anova-post-hoc-2-1.png  used on input line 1596.
+(pdftex.def)             Requested size: 469.75385pt x 176.15768pt.
+[38 <./ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-dw-art-anova-post-hoc-1-1.png>] [39 <./ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-d-art-anova-post-hoc-2-1.png>]
+Overfull \vbox (175.76958pt too high) has occurred while \output is active []
+
+[40]
+Overfull \hbox (70.99341pt too wide) detected at line 1751
+[]\T1/lmtt/m/n/10 knitr[]\T1/lmtt/b/n/10 ::[][]kable[]\T1/lmtt/m/n/10 (ARTool[]\T1/lmtt/b/n/10 ::[][]art.con[]\T1/lmtt/m/n/10 (art_ev, []"burn_veg_type_threshold:burnt_neighbor_limit"[], []adjust =[] []"tukey"[])) 
+ []
+
+<ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-d-art-anova-post-hoc-3-1.png, id=704, 578.16pt x 325.215pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-d-art-anova-post-hoc-3-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-d-art-anova-post-hoc-3-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-d-art-anova-post-hoc-3-1.png  used on input line 1801.
+(pdftex.def)             Requested size: 469.75385pt x 264.23653pt.
+[41 <./ForageModv03_Supplementary-Analyses_files/figure-latex/veg-diversity-d-art-anova-post-hoc-3-1.png>]
+<ForageModv03_Supplementary-Analyses_files/figure-latex/burn-veg-correlations-1-1.png, id=716, 578.16pt x 361.35pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/burn-veg-correlations-1-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/burn-veg-correlations-1-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/burn-veg-correlations-1-1.png  used on input line 1816.
+(pdftex.def)             Requested size: 469.75385pt x 293.59616pt.
+<ForageModv03_Supplementary-Analyses_files/figure-latex/burn-veg-correlations-2-1.png, id=718, 578.16pt x 361.35pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/burn-veg-correlations-2-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/burn-veg-correlations-2-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/burn-veg-correlations-2-1.png  used on input line 1827.
+(pdftex.def)             Requested size: 469.75385pt x 293.59616pt.
+[42 <./ForageModv03_Supplementary-Analyses_files/figure-latex/burn-veg-correlations-1-1.png>]
+<ForageModv03_Supplementary-Analyses_files/figure-latex/burn-veg-correlations-3-1.png, id=726, 578.16pt x 361.35pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/burn-veg-correlations-3-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/burn-veg-correlations-3-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/burn-veg-correlations-3-1.png  used on input line 1838.
+(pdftex.def)             Requested size: 469.75385pt x 293.59616pt.
+[43 <./ForageModv03_Supplementary-Analyses_files/figure-latex/burn-veg-correlations-2-1.png>]
+<ForageModv03_Supplementary-Analyses_files/figure-latex/fm-viz-1.png, id=735, 578.16pt x 325.215pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/fm-viz-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/fm-viz-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/fm-viz-1.png  used on input line 1853.
+(pdftex.def)             Requested size: 469.75385pt x 264.23653pt.
+[44 <./ForageModv03_Supplementary-Analyses_files/figure-latex/burn-veg-correlations-3-1.png>]
+<ForageModv03_Supplementary-Analyses_files/figure-latex/fm-viz-3-1.png, id=743, 578.16pt x 397.485pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/fm-viz-3-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/fm-viz-3-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/fm-viz-3-1.png  used on input line 1864.
+(pdftex.def)             Requested size: 469.75385pt x 322.95576pt.
+[45 <./ForageModv03_Supplementary-Analyses_files/figure-latex/fm-viz-1.png>]
+<ForageModv03_Supplementary-Analyses_files/figure-latex/fm-viz-4-1.png, id=751, 578.16pt x 361.35pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/fm-viz-4-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/fm-viz-4-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/fm-viz-4-1.png  used on input line 1875.
+(pdftex.def)             Requested size: 469.75385pt x 293.59616pt.
+[46 <./ForageModv03_Supplementary-Analyses_files/figure-latex/fm-viz-3-1.png>]
+Overfull \hbox (39.4935pt too wide) detected at line 1905
+[]  []\T1/lmtt/b/n/10 select[]\T1/lmtt/m/n/10 (ticks, mean.fm, low.fm, []\T1/lmtt/b/n/10 all_of[]\T1/lmtt/m/n/10 (reg.parameters), []\TS1/lmtt/m/n/10 `[][]\T1/lmtt/m/n/10 cycle-duration[][]\TS1/lmtt/m/n/10 `[]\T1/lmtt/m/n/10 , []\TS1/lmtt/m/n/10 `[][]\T1/lmtt/m/n/10 veg-cycle-start[][]\TS1/lmtt/m/n/10 `[]\T1/lmtt/m/n/10 ) []\T1/lmtt/b/n/10 %>%[] 
+ []
+
+[47 <./ForageModv03_Supplementary-Analyses_files/figure-latex/fm-viz-4-1.png>]
+<ForageModv03_Supplementary-Analyses_files/figure-latex/fm-mm-regs-1.png, id=775, 578.16pt x 325.215pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/fm-mm-regs-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/fm-mm-regs-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/fm-mm-regs-1.png  used on input line 1931.
+(pdftex.def)             Requested size: 469.75385pt x 264.23653pt.
+<ForageModv03_Supplementary-Analyses_files/figure-latex/fm-mm-regs-2.png, id=776, 578.16pt x 325.215pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/fm-mm-regs-2.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/fm-mm-regs-2.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/fm-mm-regs-2.png  used on input line 1939.
+(pdftex.def)             Requested size: 469.75385pt x 264.23653pt.
+[48 <./ForageModv03_Supplementary-Analyses_files/figure-latex/fm-mm-regs-1.png>]
+<ForageModv03_Supplementary-Analyses_files/figure-latex/fm-mm-regs-3.png, id=807, 578.16pt x 325.215pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/fm-mm-regs-3.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/fm-mm-regs-3.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/fm-mm-regs-3.png  used on input line 1957.
+(pdftex.def)             Requested size: 469.75385pt x 264.23653pt.
+[49 <./ForageModv03_Supplementary-Analyses_files/figure-latex/fm-mm-regs-2.png>]
+<ForageModv03_Supplementary-Analyses_files/figure-latex/fm-mm-regs-4.png, id=816, 578.16pt x 325.215pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/fm-mm-regs-4.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/fm-mm-regs-4.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/fm-mm-regs-4.png  used on input line 1975.
+(pdftex.def)             Requested size: 469.75385pt x 264.23653pt.
+[50 <./ForageModv03_Supplementary-Analyses_files/figure-latex/fm-mm-regs-3.png>]
+Overfull \hbox (86.74336pt too wide) detected at line 1994
+[]\T1/lmtt/m/n/10 knitr[]\T1/lmtt/b/n/10 ::[][]kable[]\T1/lmtt/m/n/10 ([]\T1/lmtt/b/n/10 tidy[]\T1/lmtt/m/n/10 (mm.fit.beta) []\T1/lmtt/b/n/10 %>%[] []filter[]\T1/lmtt/m/n/10 (component []\T1/lmtt/b/n/10 ==[] []\T1/lmtt/m/n/10 "cond"[]) []\T1/lmtt/b/n/10 %>%[] []select[]\T1/lmtt/m/n/10 ([]\T1/lmtt/b/n/10 -[]\T1/lmtt/m/n/10 component, []\T1/lmtt/b/n/10 -[]\T1/lmtt/m/n/10 group), []digits =[] []3[]) 
+ []
+
+[51 <./ForageModv03_Supplementary-Analyses_files/figure-latex/fm-mm-regs-4.png>]
+<ForageModv03_Supplementary-Analyses_files/figure-latex/mobility-pop-correlations-1-1.png, id=829, 578.16pt x 433.62pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/mobility-pop-correlations-1-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/mobility-pop-correlations-1-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/mobility-pop-correlations-1-1.png  used on input line 2032.
+(pdftex.def)             Requested size: 469.75385pt x 352.31538pt.
+[52 <./ForageModv03_Supplementary-Analyses_files/figure-latex/mobility-pop-correlations-1-1.png>]
+<ForageModv03_Supplementary-Analyses_files/figure-latex/adj-fi-viz-1.png, id=837, 578.16pt x 505.89pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/adj-fi-viz-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/adj-fi-viz-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/adj-fi-viz-1.png  used on input line 2059.
+(pdftex.def)             Requested size: 469.75385pt x 411.0346pt.
+[53 <./ForageModv03_Supplementary-Analyses_files/figure-latex/adj-fi-viz-1.png>] [54]
+<ForageModv03_Supplementary-Analyses_files/figure-latex/adj-fi-reg-2-1.png, id=887, 578.16pt x 216.81pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/adj-fi-reg-2-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/adj-fi-reg-2-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/adj-fi-reg-2-1.png  used on input line 2182.
+(pdftex.def)             Requested size: 469.75385pt x 176.15768pt.
+<ForageModv03_Supplementary-Analyses_files/figure-latex/interaction-change-over-time-1.png, id=888, 578.16pt x 433.62pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/interaction-change-over-time-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/interaction-change-over-time-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/interaction-change-over-time-1.png  used on input line 2190.
+(pdftex.def)             Requested size: 469.75385pt x 352.31538pt.
+[55 <./ForageModv03_Supplementary-Analyses_files/figure-latex/adj-fi-reg-2-1.png>]
+<ForageModv03_Supplementary-Analyses_files/figure-latex/interactions-mobility-1.png, id=896, 578.16pt x 433.62pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/interactions-mobility-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/interactions-mobility-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/interactions-mobility-1.png  used on input line 2205.
+(pdftex.def)             Requested size: 469.75385pt x 352.31538pt.
+[56 <./ForageModv03_Supplementary-Analyses_files/figure-latex/interaction-change-over-time-1.png>]
+<ForageModv03_Supplementary-Analyses_files/figure-latex/interactions-burnt-1.png, id=904, 578.16pt x 433.62pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/interactions-burnt-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/interactions-burnt-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/interactions-burnt-1.png  used on input line 2216.
+(pdftex.def)             Requested size: 469.75385pt x 352.31538pt.
+[57 <./ForageModv03_Supplementary-Analyses_files/figure-latex/interactions-mobility-1.png>]
+<ForageModv03_Supplementary-Analyses_files/figure-latex/same-network-1-1.png, id=911, 578.16pt x 361.35pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/same-network-1-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/same-network-1-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/same-network-1-1.png  used on input line 2231.
+(pdftex.def)             Requested size: 469.75385pt x 293.59616pt.
+[58 <./ForageModv03_Supplementary-Analyses_files/figure-latex/interactions-burnt-1.png>] [59 <./ForageModv03_Supplementary-Analyses_files/figure-latex/same-network-1-1.png>] [60]
+Overfull \hbox (102.68356pt too wide) in paragraph at lines 2338--2385
+[][] 
+ []
+
+<ForageModv03_Supplementary-Analyses_files/figure-latex/net-sim-regressions-results-1-1.png, id=980, 578.16pt x 289.08pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/net-sim-regressions-results-1-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/net-sim-regressions-results-1-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/net-sim-regressions-results-1-1.png  used on input line 2399.
+(pdftex.def)             Requested size: 469.75385pt x 234.8769pt.
+[61]
+
+LaTeX Warning: Reference `fig:net-sim-regressions-results-1' on page 62 undefined on input line 2401.
+
+<ForageModv03_Supplementary-Analyses_files/figure-latex/net-sim-burnt-1.png, id=1011, 578.16pt x 433.62pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/net-sim-burnt-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/net-sim-burnt-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/net-sim-burnt-1.png  used on input line 2407.
+(pdftex.def)             Requested size: 469.75385pt x 352.31538pt.
+[62 <./ForageModv03_Supplementary-Analyses_files/figure-latex/net-sim-regressions-results-1-1.png>]
+<ForageModv03_Supplementary-Analyses_files/figure-latex/network-distance-viz-1.png, id=1018, 578.16pt x 361.35pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/network-distance-viz-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/network-distance-viz-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/network-distance-viz-1.png  used on input line 2422.
+(pdftex.def)             Requested size: 469.75385pt x 293.59616pt.
+[63 <./ForageModv03_Supplementary-Analyses_files/figure-latex/net-sim-burnt-1.png>]
+<ForageModv03_Supplementary-Analyses_files/figure-latex/net-dist-regs-1.png, id=1026, 578.16pt x 325.215pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/net-dist-regs-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/net-dist-regs-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/net-dist-regs-1.png  used on input line 2454.
+(pdftex.def)             Requested size: 469.75385pt x 264.23653pt.
+[64 <./ForageModv03_Supplementary-Analyses_files/figure-latex/network-distance-viz-1.png>]
+<ForageModv03_Supplementary-Analyses_files/figure-latex/net-dist-regs-2.png, id=1047, 578.16pt x 325.215pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/net-dist-regs-2.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/net-dist-regs-2.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/net-dist-regs-2.png  used on input line 2465.
+(pdftex.def)             Requested size: 469.75385pt x 264.23653pt.
+[65 <./ForageModv03_Supplementary-Analyses_files/figure-latex/net-dist-regs-1.png> <./ForageModv03_Supplementary-Analyses_files/figure-latex/net-dist-regs-2.png>]
+<ForageModv03_Supplementary-Analyses_files/figure-latex/net-dist-regs-3.png, id=1058, 578.16pt x 325.215pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/net-dist-regs-3.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/net-dist-regs-3.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/net-dist-regs-3.png  used on input line 2473.
+(pdftex.def)             Requested size: 469.75385pt x 264.23653pt.
+<ForageModv03_Supplementary-Analyses_files/figure-latex/net-dist-regs-4.png, id=1059, 578.16pt x 325.215pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/net-dist-regs-4.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/net-dist-regs-4.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/net-dist-regs-4.png  used on input line 2481.
+(pdftex.def)             Requested size: 469.75385pt x 264.23653pt.
+<ForageModv03_Supplementary-Analyses_files/figure-latex/network-distance-viz-2-1.png, id=1060, 578.16pt x 361.35pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/network-distance-viz-2-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/network-distance-viz-2-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/network-distance-viz-2-1.png  used on input line 2487.
+(pdftex.def)             Requested size: 469.75385pt x 293.59616pt.
+[66 <./ForageModv03_Supplementary-Analyses_files/figure-latex/net-dist-regs-3.png> <./ForageModv03_Supplementary-Analyses_files/figure-latex/net-dist-regs-4.png>]
+<ForageModv03_Supplementary-Analyses_files/figure-latex/net-dist-movement-1.png, id=1069, 578.16pt x 433.62pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/net-dist-movement-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/net-dist-movement-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/net-dist-movement-1.png  used on input line 2498.
+(pdftex.def)             Requested size: 469.75385pt x 352.31538pt.
+[67 <./ForageModv03_Supplementary-Analyses_files/figure-latex/network-distance-viz-2-1.png>]
+<ForageModv03_Supplementary-Analyses_files/figure-latex/net-dist-rates-1.png, id=1078, 578.16pt x 433.62pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/net-dist-rates-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/net-dist-rates-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/net-dist-rates-1.png  used on input line 2509.
+(pdftex.def)             Requested size: 469.75385pt x 352.31538pt.
+[68 <./ForageModv03_Supplementary-Analyses_files/figure-latex/net-dist-movement-1.png>]
+<ForageModv03_Supplementary-Analyses_files/figure-latex/net-dist-burnt-1.png, id=1086, 578.16pt x 433.62pt>
+File: ForageModv03_Supplementary-Analyses_files/figure-latex/net-dist-burnt-1.png Graphic file (type png)
+<use ForageModv03_Supplementary-Analyses_files/figure-latex/net-dist-burnt-1.png>
+Package pdftex.def Info: ForageModv03_Supplementary-Analyses_files/figure-latex/net-dist-burnt-1.png  used on input line 2520.
+(pdftex.def)             Requested size: 469.75385pt x 352.31538pt.
+[69 <./ForageModv03_Supplementary-Analyses_files/figure-latex/net-dist-rates-1.png>] [70 <./ForageModv03_Supplementary-Analyses_files/figure-latex/net-dist-burnt-1.png>] [71] [72] [73] (./ForageModv03_Supplementary-Analyses.aux)
+ ***********
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-11-26>
+ ***********
+
+LaTeX Warning: There were undefined references.
+
+ ) 
+Here is how much of TeX's memory you used:
+ 15127 strings out of 468879
+ 292206 string characters out of 5450329
+ 680785 words of memory out of 5000000
+ 43489 multiletter control sequences out of 15000+600000
+ 688320 words of font info for 84 fonts, out of 8000000 for 9000
+ 14 hyphenation exceptions out of 8191
+ 88i,7n,93p,1112b,638s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx10.pfb><c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx12.pfb><c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi10.pfb><c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr10.pfb><c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr12.pfb><c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr17.pfb><c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr6.pfb><c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr7.pfb><c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr8.pfb><c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr9.pfb><c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmri10.pfb><c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtk10.pfb><c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtt10.pfb><c:/Users/emilycoco/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtti10.pfb>
+Output written on ForageModv03_Supplementary-Analyses.pdf (73 pages, 8596835 bytes).
+PDF statistics:
+ 1558 PDF objects out of 1728 (max. 8388607)
+ 1326 compressed objects within 14 object streams
+ 715 named destinations out of 1000 (max. 500000)
+ 549 words of extra memory for PDF output out of 10000 (max. 10000000)
+

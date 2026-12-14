@@ -1,0 +1,1827 @@
+---
+title: "Supplementary Material 2 for: Low-cost niche construction can create conditions for subdivided populations"
+subtitle: "Supplementary Analyses"
+
+output:
+  bookdown::pdf_document2:
+    toc: true
+    toc_depth: 3
+    number_sections: true
+    dev: png
+bibliography: grateful-refs.bib
+csl: pnas.csl
+link-citations: yes
+
+
+header-includes:
+  - \renewcommand{\figurename}{Figure S}
+  - \makeatletter
+  - \def\fnum@figure{\figurename\thefigure}
+  - \makeatother
+  - \usepackage{float}
+  - \usepackage{caption}
+  - \captionsetup[figure]{font=small}
+---
+
+This document contains supplementary statistical analyses to support the results and conclusions presented in the manuscript. 
+
+```{r load-data, message=FALSE, warning=FALSE, include=FALSE}
+library(knitr)
+library(broom)
+library(tidyverse)
+library(rcompanion)
+library(fitdistrplus)
+library(gtsummary)
+library(jtools)
+library(betareg)
+library(mgcv)
+library(ggpubr)
+library(ggthemes)
+library(lme4)
+library(glmmTMB)
+library(emmeans)
+library(lmtest)
+library(fixest)
+library(bookdown)
+library(scales)
+library(zoo)
+library(slider)
+theme_set(theme_bw())
+
+knitr::opts_chunk$set(
+  dpi=300,
+  fig.width=8, 
+  fig.align = "center", 
+  fig.pos = "H"
+)
+options(
+  width=60,
+  tinytex.verbose = TRUE
+)
+
+start.labs = c("unproductive start", "productive start")
+names(start.labs) = c("\"unproductive\"", "\"productive\"")
+cycle.labs = c("cycle every 250 ticks", "cycle every 100 ticks")
+names(cycle.labs) = c(250, 100)
+dist.labs = c("random environmental potential", 
+              "clustered environmental potential")
+names(dist.labs) = c("\"random\"", "\"clustered\"")
+bc.labs = c("burn cost = 0", "burn cost = 100", 
+            "burn cost = 200", "burn cost = 300")
+names(bc.labs) = c(0, 100, 200, 300)
+bt.labs = c("can burn veg types 1-4", "can burn veg types 1-7")
+names(bt.labs) = c(4, 7)
+bn.labs = c("burn with 1 burnt neighbor", 
+            "burn with 4 burnt neighbors", 
+            "burn with 8 burnt neighbors")
+names(bn.labs) = c(1, 4, 8)
+move.labs = c("random walks", "directed walks")
+names(move.labs) = c("\"Random Walk\"", "\"Directed Walk\"")
+
+parameters = c(
+  "cycle-duration",  # 100, 250
+  "veg-cycle-start", # productive, unproductive
+  "veg-distribution", # random, clustered
+  "burnt-neighbor-limit", # 1, 4, 8
+  "burn-cost", # 0, 50
+  "burn-veg-type-threshold", # 4, 7
+  "movement-model" #Random, Directed
+)
+
+#output data
+data = readRDS("../results/full_experiments_data.rds")
+
+data$`cycle-duration` = as.factor(data$`cycle-duration`)
+data$`veg-cycle-start` = as.factor(data$`veg-cycle-start`)
+data$`veg-distribution` = factor(data$`veg-distribution`, 
+                                 levels = c("\"random\"", "\"clustered\""))
+data$`burnt-neighbor-limit` = as.factor(data$`burnt-neighbor-limit`)
+data$`burn-cost` = as.factor(data$`burn-cost`)
+data$`burn-veg-type-threshold` = as.factor(data$`burn-veg-type-threshold`)
+data$`movement-model` = factor(data$`movement-model`, 
+                               levels = c("\"Random Walk\"", "\"Directed Walk\""))
+
+data$burnt = data$`veg_-1`
+
+data$bself.prop = data$benefit_self / ((data$pop.density * 51 * 51) * data$mean.fm) #proportion of average total foraging events that result in a benefit to self
+data$bother.prop = data$benefit_other / ((data$pop.density * 51 * 51) * data$mean.fm) #proportion of average total foraging events that result in a benefit to self
+
+sample = data %>%
+  group_by(exp) %>%
+  slice(1) %>%
+  group_by(across(all_of(parameters))) %>%
+  slice_sample(prop = 0.20) %>%
+  pull(exp)
+
+sampled_data = data %>% filter(exp %in% sample)
+
+#resource type output data
+veg.data = readRDS("../results/veg_types_spatial_data.rds")
+
+veg.data$`cycle-duration` = as.factor(veg.data$`cycle-duration`)
+veg.data$`veg-cycle-start` = as.factor(veg.data$`veg-cycle-start`)
+veg.data$`veg-distribution` = factor(veg.data$`veg-distribution`, 
+                                     levels = c("\"random\"", "\"clustered\""))
+veg.data$`burnt-neighbor-limit` = as.factor(veg.data$`burnt-neighbor-limit`)
+veg.data$`burn-cost` = as.factor(veg.data$`burn-cost`)
+veg.data$`burn-veg-type-threshold` = as.factor(veg.data$`burn-veg-type-threshold`)
+veg.data$`movement-model` = factor(veg.data$`movement-model`, 
+                                   levels = c("\"Random Walk\"", "\"Directed Walk\""))
+
+
+#averaged output data
+rates <- readRDS("../results/outputs/output-evolution-comparison.rds")
+
+tick.seq1 = seq(from = 0, to = 4000, by = 100)
+tick.levels = c()
+for(i in 1:(length(tick.seq1) - 1)){
+  tick.levels = c(tick.levels, paste0(tick.seq1[i] + 1, "-", tick.seq1[i+1]))
+}
+tick.seq2 = seq(from = 0, to = 4000, by = 250)
+for(i in 1:(length(tick.seq2) - 1)){
+  tick.levels = c(tick.levels, paste0(tick.seq2[i] + 1, "-", tick.seq2[i+1]))
+}
+rates$tick_range = factor(rates$tick_range, levels = tick.levels)
+
+rates = rates %>%
+  separate(tick_range, into = c("tick_start", "tick_end"), sep = "-", convert = TRUE, remove = FALSE) %>%
+  mutate(
+    tick_mid = (tick_start + tick_end) / 2
+  ) 
+
+windows <- rates %>%
+  distinct(exp, tick_range, tick_start, tick_end)
+
+veg_prop_summaries <- windows %>%
+  inner_join(
+    data %>% select(exp, ticks, veg_5, veg_6, veg_7, burnt),
+    by = join_by(exp, tick_start <= ticks, tick_end >= ticks)
+  ) %>%
+  group_by(exp, tick_range, tick_start, tick_end) %>%
+  summarise(
+    mean_burnt = mean(burnt, na.rm = TRUE),
+    mean_veg5 = mean(veg_5, na.rm = TRUE),
+    mean_veg6 = mean(veg_6, na.rm = TRUE),
+    mean_veg7 = mean(veg_7, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+veg_dist_summaries <- windows %>%
+  inner_join(
+    veg.data %>% select(exp, ticks, morans.i, shannon.div, shannon.div.noburnt),
+    by = join_by(exp, tick_start <= ticks, tick_end >= ticks)
+  ) %>%
+  group_by(exp, tick_range, tick_start, tick_end) %>%
+  summarise(
+    mean_morans_i = mean(morans.i, na.rm = TRUE),
+    mean_div = mean(shannon.div, na.rm = TRUE),
+    mean_div_no_burnt = mean(shannon.div.noburnt, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+
+rates = rates %>%
+  left_join(veg_prop_summaries, by = c("exp", "tick_range", "tick_start", "tick_end")) %>%
+  left_join(veg_dist_summaries, by = c("exp", "tick_range", "tick_start", "tick_end"))
+
+rm(list = c("tick.seq1", "tick.seq2", "tick.levels", "windows", "veg_prop_summaries", "veg_dist_summaries"))
+
+```
+
+
+# Population maintenance?
+
+First, we checked to see whether all model runs maintained a population across all 400 ticks.
+
+```{r pop-maintenance, echo=TRUE, message=FALSE, warning=FALSE}
+all.exp = unique(data$exp)
+
+end.tick = unique(data$`tick-limit`)
+fd = data %>% filter(ticks == end.tick)
+finished.exp = unique(fd$exp)
+rm(list = "fd")
+
+#finished.data = data %>% filter(exp %in% finished.exp)
+unfinished.data = data %>% filter(!(exp %in% finished.exp))
+length(unique(unfinished.data$exp))
+
+```
+None of our modeled scenarios resulted in population extinction. 
+
+# Population during model run
+
+Here we look at changes in population during model run. 
+
+## Population density over time
+```{r population-1, echo=FALSE, fig.height=7, fig.width=8, message=FALSE, warning=FALSE, out.width='100%', fig.cap = "Population density over time"}
+ggplot(sampled_data) +
+  geom_smooth(aes(y = pop.density, x = ticks, group = exp, color = `burn-cost`), 
+              alpha = 0.01, size = 0.05) +
+  geom_smooth(aes(x = ticks, y = pop.density), color = "black", se = T) +
+  facet_grid(`burn-cost` ~ `cycle-duration`+`veg-cycle-start`, 
+             labeller = labeller(
+               `burn-cost` = bc.labs, 
+               `cycle-duration` = cycle.labs, 
+               `veg-cycle-start` = start.labs
+             ), 
+             scale = "free") +
+  scale_color_brewer(palette = "Set2",
+                     labels = label_dictionary(bc.labs)) +
+  theme(legend.position = "none") +
+  labs(x = "foraging bout")
+```
+
+As we can see in Figure S\@ref(fig:population-1), population increases over time in nearly all scenarios, except when burn costs are the highest. In this case, we see that under certain other parameter settings, population density remains relatively stable across model run. There are also fluctuations in population based on the climatic condition of the model, with drops in population when the landscape is unproductive (see below). However, the overall trend of population increase is evident when burn costs are medium to zero.
+
+```{r population-2, echo=T, fig.height=5, message=FALSE, warning=FALSE, out.width='100%'}
+reg.data = data %>% filter(ticks == 3950) %>% filter(`veg-cycle-start` == "\"unproductive\"")
+
+# hist(reg.data$pop.dens)
+mean(reg.data$pop.density)
+var(reg.data$pop.density)
+
+model1 = glm(pop.density ~ ., data  = reg.data[,c("pop.density", parameters[c(1,3:7)])], family = "poisson")
+plot(model1)
+
+deviance(model1)/df.residual(model1)
+
+# summary(model1)
+plot_summs(model1, scale = T)
+
+```
+
+When we compare standardized regression coefficients to look at how parameter values affect the resulting population density at the end of model run (using models that end in a productive period), we can see that the highest *burn-cost* = 300 have the strongest effect, significantly reducing the maximum population density achieved during model run. Interestingly, the parameters that impose limits on burning behaviors have a significantly positive effect on the final population density. 
+
+We also looked how population density changes within each climate period of the model to get a more detailed understanding of population change during model run. This was accomplished by separating the data into tick ranges based on the cycle duration of each individual model run: within each tick range, we calculated the average value, the smoothed median start and end values based on the first and last 20% of the range, respectively, as well as the signed degree of change from start to end (end value - start value).
+
+```{r population-change-over-time-2, fig.cap="Population change within climatic intervals for model runs starting in a productive climatic interval", echo=FALSE, fig.height=5, fig.width=8, message=FALSE, warning=FALSE, out.width='100%'}
+ggplot(rates %>% filter(`veg-cycle-start` == "\"productive\"")) +
+  geom_boxplot(aes(x = tick_range, y = diff.pop.density, 
+                   color = climate.condition)) +
+  facet_wrap(~ `cycle-duration`, scales = "free", labeller = label_both) +
+  geom_hline(aes(yintercept = 0), color = "black") +
+  scale_color_brewer(palette = "Set2") +
+  theme(legend.position = "bottom", 
+        axis.text.x = element_text(angle = 90, size = 6, hjust = 1))
+
+```
+We see that, on average, unproductive periods see less change in population than productive periods (Figure S\@ref(fig:population-change-over-time-2)). That being said,it is clear that population grows more quickly  at the beginning of model run, with amount of change decreasing toward zero by the end of the model, when population reaches equilibrium. This demonstrates the effect of a carrying capacity in the model. 
+
+## Impact of amount of forageable land on population density
+We can investigate this carrying capacity by looking at how many patches on the landscape are available to be foraged during a given time interval and how this is related to the change in population density over that same interval using a non-parametric Kendall's tau correlation. Here we use the population density difference value from each tick range and compare it to the average proportion of the modeled landscape that is either already foraged or burnt at a given tick. We also look at modeled scenarios where *burn-cost* is less than 300, since we see relatively stable populations in those experiment runs. 
+
+```{r kendalls-correlation-function, echo=T, include=T, warning=F, message=F}
+calc_kendall_pair <- function(df, x_col, y_col, pair_label, parameters) {
+  df %>%
+    group_by(across(all_of(
+      c("tick_range", "tick_mid", "climate.condition", parameters)
+    ))) %>%
+    summarize(
+      pair = pair_label,
+      kendall_tau = suppressWarnings(
+        cor(.data[[x_col]], .data[[y_col]], method = "kendall", use = "complete.obs")
+      ),
+      kendall_p = suppressWarnings(
+        tryCatch(
+          cor.test(.data[[x_col]], .data[[y_col]], method = "kendall", exact = FALSE)$p.value,
+          error = function(e) NA_real_
+        )
+      ),
+      .groups = "drop"
+    )  %>%
+    mutate(
+      kendall_tau = round(kendall_tau, 2),
+      kendall_p = signif(kendall_p, 2),
+      is_sig = !is.na(kendall_p) & kendall_p < 0.05,
+      sig_label = if_else(is_sig, "p < 0.05", "ns")
+    )
+}
+```
+
+```{r pop-dens-forageable-1, fig.cap="Correlation between change in population density within climatic interval and proportion of patches that are unforageable ", echo=FALSE, fig.height=6, fig.width=8, message=FALSE, warning=FALSE, out.width='100%'}
+mean(rates$sd.prop.unforageable)
+summary(rates$diff.pop.density)
+
+summary_data = calc_kendall_pair(
+  rates %>% filter(`burn-cost` != 300), 
+  "diff.pop.density", "avg.prop.unforageable", 
+  "change pop density ~ unforageable", 
+  parameters = c("veg-cycle-start", "cycle-duration")
+)
+
+ggplot(
+  summary_data,
+  aes(x = tick_mid, y = kendall_tau, color = climate.condition, linetype = pair)
+) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "grey50") +
+  geom_line(linewidth = 0.6, alpha = 0.85) +
+  geom_point(aes(shape = sig_label), size = 1.8) +
+  scale_shape_manual(values = c("ns" = 1, "p < 0.05" = 16)) +
+  scale_color_brewer(palette = "Set2") +
+  facet_grid(`cycle-duration`~ `veg-cycle-start`, labeller = labeller(`veg-cycle-start` = start.labs, `cycle-duration` = cycle.labs), scales = "free_x") +
+  theme_minimal() +
+  theme(legend.position = "bottom", legend.box = "vertical")
+
+```
+We see that change in population density over a climatic interval is typically significantly correlated with the proportion of patches that cannot be foraged (Figure S\@ref(fig:pop-dens-forageable-1)). Since change in population density over time is usually positive, this means that there are more unforageable patches on average as the population is increasing within a climatic interval. This makes sense because larger populations will produce more unforageable patches. However, we also see that this correlation starts declining and even becomes negative at the end of model run. This is likely because at some point too much unforageable land means there is not enough energy available to sustain further population growth, demonstrating that carrying capacity is reached.
+
+```{r pop-density-correlations-1, fig.cap="Correlation between change in population density and average proportions of high value resource types", fig.width=8, fig.height=6, echo=FALSE, message=FALSE, warning=FALSE, out.width='100%'}
+
+summary_data =  bind_rows(
+  calc_kendall_pair(
+    rates %>% filter(`burn-cost` != 300), 
+    "diff.pop.density", "mean_veg7", 
+    "change pop density ~ resource 7", 
+    parameters = c("veg-cycle-start", "cycle-duration")
+  ), 
+  calc_kendall_pair(
+    rates %>% filter(`burn-cost` != 300), 
+    "diff.pop.density", "mean_veg6", 
+    "change pop density ~ resource 6", 
+    parameters = c("veg-cycle-start", "cycle-duration")
+  ),
+   calc_kendall_pair(
+    rates %>% filter(`burn-cost` != 300), 
+    "diff.pop.density", "mean_veg5", 
+    "change pop density ~ resource 5", 
+    parameters = c("veg-cycle-start", "cycle-duration")
+  )
+)
+
+ggplot(
+  summary_data,
+  aes(x = tick_mid, y = kendall_tau, color = climate.condition)
+) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "grey50") +
+  geom_line(linewidth = 0.6, alpha = 0.85) +
+  geom_point(aes(shape = sig_label), size = 1.8) +
+  scale_shape_manual(values = c("ns" = 1, "p < 0.05" = 16)) +
+  scale_color_brewer(palette = "Set2") +
+  facet_grid(`cycle-duration`~ pair, labeller = labeller(`veg-cycle-start` = start.labs, `cycle-duration` = cycle.labs), scales = "free_x") +
+  theme_minimal() +
+  theme(legend.position = "bottom", legend.box = "vertical")
+
+```
+When we look at the correlations between the change in population density and proportions of high vegetation types, that is patches that have a high resource value (Figure S\@ref(fig:pop-density-correlations-1)), we again see this energy dependence at the beginning and end of model run. At the end of model run, when most of the landscape is being foraged at any given timestep, we see the positive correlations between change in population density and high value patches, suggesting that increased numbers of high value patches at the end of model run allow for some population growth by providing more energy to foragers.
+
+# Forager preference for burning patches
+```{r burning-probs-over-model-run, echo=FALSE, fig.height=7, fig.width=8, message=FALSE, warning=FALSE, out.width='100%', fig.cap = "Average burning preference over time"}
+ggplot(sampled_data) +
+  geom_smooth(aes(y = mean.burn.prob, x = ticks, group = exp, color = `burn-cost`), 
+              alpha = 0.01, size = 0.05) +
+  geom_smooth(aes(x = ticks, y = mean.burn.prob), color = "black", se = T) +
+  facet_grid(`burn-cost` ~ `cycle-duration`+`veg-cycle-start`, 
+             labeller = labeller(
+               `burn-cost` = bc.labs, 
+               `cycle-duration` = cycle.labs, 
+               `veg-cycle-start` = start.labs
+             ), 
+             scale = "free") +
+  scale_color_brewer(palette = "Set2",
+                     labels = label_dictionary(bc.labs)) +
+  theme(legend.position = "none") +
+  labs(x = "foraging bout")
+```
+
+
+We examined the effects of all model parameters on the *mean.burn.prob* of the population, hereafter referred to as *burning preference*^[Despite the variable name, this is not actually a probability. It is a continuous variable that represents the preference of an agent for engaging in burning behaviors in the model. When agents have the opportunity to perform these burning behaviors, this preference value is compared to a random number between 0 and 1 and so "burn-prob" behaves like a probability when its value is between 0 and 1. When the preference value is 1 or greater, agents always perform burning behaviors. Conversely, when the preference value is 0 or less, agents never perform burning behaviors.], across model run by fitting logistic growth curves to each trajectory of *burn-prob* over time for each model run. For each model run, we ascertain the carrying capacity (*K*), or the upper bound of disturbance preference, and the growth rate (*r*), or the speed of growth.
+
+```{r burning-probability-fitting-curves, echo=TRUE, message=FALSE, warning=FALSE, out.width='100%', fig.height=4, fig.cap="Sample of logistic fits for average forager burning probability over time for individual model runs."}
+logistic = function(t, K, r, t0) {
+  K / (1 + exp(-r * (t - t0)))
+}
+
+fits = data %>%
+  group_by(exp) %>%
+  do({
+    tryCatch({
+      fit = minpack.lm::nlsLM(mean.burn.prob ~ logistic(ticks, K, r, t0), 
+                              data = ., 
+                              start = list(K = max(.$mean.burn.prob), 
+                                           r = 0.1, 
+                                           t0 = median(.$ticks)))
+      coef_df = as.data.frame(as.list(coef(fit)))
+    }, error = function(e) {
+      message(paste("Fit failed for exp", unique(.$exp)))
+      data.frame(K = NA, r = NA, t0 = NA)
+    })
+  })
+
+#visual check of fits
+df_pred = data %>%
+  left_join(fits, by = "exp") %>%
+  group_by(exp) %>%
+  mutate(pred = logistic(ticks, K, r, t0))
+
+sample = sample(unique(data$exp), size = 25)
+ggplot(data = data %>% filter(exp %in% sample), aes(ticks, mean.burn.prob)) +
+  geom_point(aes(color = exp), alpha = 0.25) +
+  geom_line(data = df_pred %>% filter(exp %in% sample), aes(y = pred), linetype = "dashed", color = "black") +
+  facet_wrap(~exp) +
+  guides(color = "none")
+
+fits = fits %>% left_join(data, by = "exp", multiple = "last") %>% ungroup()
+```
+We then performed a non-parametric, full factorial ART ANOVA to assess which parameters and interactions between parameters significant affect both the upper bound of average burning preference across the population (*K*) and the growth rate of burning preferences over model run (*r*). We compare the relative effect sizes by calculating $\eta^{2}$. 
+
+```{r burning-probability-art-anova-k, echo=TRUE, message=FALSE, warning=FALSE, out.width='100%', fig.height=4}
+fits = fits %>%
+  rename(cycle_duration = `cycle-duration`, 
+         veg_cycle_start = `veg-cycle-start`, 
+         veg_distribution = `veg-distribution`, 
+         burn_cost = `burn-cost`, 
+         burn_veg_type_threshold = `burn-veg-type-threshold`, 
+         burnt_neighbor_limit = `burnt-neighbor-limit`, 
+         movement_model = `movement-model`)
+reg.parameters = c("cycle_duration", "veg_cycle_start", "veg_distribution", 
+                   "burn_cost", "burn_veg_type_threshold", "burnt_neighbor_limit", 
+                   "movement_model")
+
+outliers = boxplot(fits$K, plot =F)$out
+k.reg.data = fits %>% filter(!(K %in% outliers)) %>% dplyr::select(c("K", "exp", reg.parameters)) %>% na.omit()
+
+art_K = ARTool::art(K ~ cycle_duration * veg_distribution * veg_cycle_start * burn_cost * burn_veg_type_threshold * burnt_neighbor_limit * movement_model , data = k.reg.data)
+anova_K = anova(art_K)
+sig_effects_K = subset(anova_K, `Pr(>F)` < 0.05)
+
+```
+
+## Effects of parameters on upper bound of burning preference
+
+```{r burning-probability-art-anova-k-2, echo=TRUE, message=FALSE, warning=FALSE, out.width='100%', fig.height=4}
+es_K = effectsize::eta_squared(sig_effects_K, partial = T)
+es_ranked_K = es_K[order(-es_K$Eta2_partial), ]
+es_ranked_K %>% 
+  filter(Eta2_partial > 0.10) %>%
+  knitr::kable()
+
+```
+
+By looking at the parameters with the highest $\eta^{2}$ values, we can see that for the upper bound of burning preferences, the effect of *burn-cost* is nearly twice as large as any other parameter or combination of parameters. The next largest effect is the *burnt-neighbor-limit*. 
+
+```{r burn-cost-comparisons-bp, echo=FALSE, message=FALSE, warning=FALSE, out.width='100%', fig.height=4, fig.cap="Comparison of fitted K values by burning cost and burnt neighbor limits."}
+ggplot(k.reg.data) +
+  geom_boxplot(aes(x = burn_cost, y = K)) +
+  facet_wrap(~burnt_neighbor_limit, labeller = labeller(burnt_neighbor_limit = bn.labs))
+
+```
+
+When we compare the effects of *burn-cost* (Figure S\@ref(fig:burn-cost-comparisons-bp)), we see that smaller costs to burning behaviors produce larger *K* values, meaning that the upper bound for burning preference is significantly higher when burning costs are low. The other highly important parameter, *burnt-neighbor-limit*, behaves similarly. Strict limits on where burning can occur (i.e., burn with 1 burnt neighbor) depresses the upper bound of burning preference that the population can achieve, particularly at the lower burning costs.
+
+## Effects of parameters on growth rate of burning preference
+Here, we only consider no, low, medium burning cost scenarios because, as is evident above, high burning cost scenarios do not see much growth across model run.
+
+```{r burning-probability-art-anova-r, echo=TRUE, message=FALSE, warning=FALSE, out.width='100%', fig.height=4, fig.cap="Comparison of fitted r values by burning cost and burnt neighbor limits."}
+
+outliers = boxplot(fits$r, plot =F)$out
+r.reg.data = fits %>% filter(!(r %in% outliers)) %>% dplyr::select(c("r", "exp", reg.parameters)) %>% na.omit() %>%
+  filter(burn_cost != 300)
+
+art_r = ARTool::art(r ~ cycle_duration * veg_distribution * veg_cycle_start * burn_cost * burn_veg_type_threshold * burnt_neighbor_limit * movement_model , data = r.reg.data)
+anova_r = anova(art_r)
+sig_effects_r = subset(anova_r, `Pr(>F)` < 0.05)
+
+es_r = effectsize::eta_squared(sig_effects_r, partial = T)
+es_ranked_r = es_r[order(-es_r$Eta2_partial), ]
+es_ranked_r %>% 
+  filter(Eta2_partial > 0.10) %>%
+  knitr::kable()
+
+ggplot(r.reg.data) +
+  geom_boxplot(aes(x = burn_cost, y = r)) +
+  facet_wrap(~burnt_neighbor_limit, labeller = labeller(burnt_neighbor_limit = bn.labs))
+
+```
+We get similar results for the growth of *mean.burn.prob* over model run, where burning cost and its interaction with limits to burning behaviors have the largest significant effects. Again we see that when burning is the most unlimited (i.e., no burning cost and burn with 8 burnt patches), *r* values are higher, meaning that population burning preferences quickly increase to the upper bound *K*. 
+
+## Negative burning preference
+
+As shown in Figure 2A in the manuscript, there are model runs that result in a decrease of burning preference among foragers to values below 0. This means that foragers never perform burning behaviors even when there are opportunities available.
+
+```{r negative-bp, echo=TRUE, message=FALSE, warning=FALSE, fig.height=6, out.width='100%'}
+length(unique((fits %>% filter(mean.burn.prob < 0))$exp))/length(unique(fits$exp))
+```
+
+Approximately 17% of all model runs result in a negative *mean.burn.prob* by the end of model run. 
+
+```{r negative-bp2, echo=TRUE, message=FALSE, warning=FALSE, fig.height=6, out.width='100%'}
+table((fits %>% filter(mean.burn.prob < 0))$burn_cost)
+```
+
+This only occurs when *burn-cost* = 300, that is to say burning costs are greater than the benefit gained from burning the patch. This leads to the question, what about high burning costs leads to negative selection on forager affinity for performing disturbances? 
+
+## Effect of self benefit on burning behaviors
+Positive selection for burning behaviors across most of the model runs occurs because there is a consistent low benefit to self of these behaviors. Here, we measure benefit to self as the number of times an agent forages from a patch where they were the last agent to burn it as a proportion of the average total number of foraging events at each tick. 
+
+```{r bp-and-other-outputs-1, echo=FALSE, fig.height=6, message=FALSE, warning=FALSE, out.width='100%', fig.cap="Proportion of foraging events where benefit of burning is recouped by agent that last performed the burning behavior at a given patch"}
+ggplot(sampled_data %>% filter(ticks > 0)) +
+  geom_smooth(aes(x = ticks, y = bself.prop, group = exp, 
+                  color = as.factor(`burn-cost`)), 
+              alpha = 0.01, linewidth = 0.05) +
+  geom_smooth(aes(x = ticks, y = bself.prop), se = F, color = "black") +
+  scale_color_brewer(palette = "Set2") +
+  geom_hline(yintercept = 0, linetype = "dotted") +
+  facet_grid(`cycle-duration` + `veg-cycle-start` ~ `burn-cost`, 
+             labeller = labeller(`burn-cost` = bc.labs, 
+                                 `cycle-duration` = cycle.labs, 
+                                 `veg-cycle-start` = start.labs)) +
+  labs(y = "proportion of burning benefits for self", 
+       x = "ticks", 
+       color = "burning cost") +
+  theme(legend.position = "none", axis.title = element_text(size = 8), 
+        strip.text = element_text(size = 6))
+```
+
+Benefit to self consistently occurs at low levels across model run for most parameter settings, resulting in the evolution of increased burning behaviors (Figure S\@ref(fig:bp-and-other-outputs-1)). However, it is also evident that some model runs with the highest burning cost result in essentially no self benefit of burning behaviors. This is presumably what leads to negative selection, resulting in foragers not performing burning behaviors.  
+
+### Relationship between self benefit and burning behaviors over time
+
+We looked at the relationship between self benefit (and conversely, benefit of burning to others) and burning behaviors by comparing the final value of each within each climatic cycle of the model using Kendall's tau correlations.
+
+```{r bp-and-other-outputs-4, fig.cap="Correlation between proportion of self benefit and burning preference at the end of each climatic interval.", echo=FALSE, fig.height=6, fig.width=8, message=FALSE, warning=FALSE, out.width='100%'}
+
+mean(rates$end.bself.prop)
+sd(rates$end.bself.prop)
+
+summary_data = calc_kendall_pair(
+  rates, 
+  "end.mean.burn.prob", "end.bself.prop", 
+  "burning preference ~ self benefit", 
+  parameters = c("veg-cycle-start", "cycle-duration", "burn-cost")
+)
+
+ggplot(
+  summary_data %>% filter(`veg-cycle-start` == "\"productive\""),
+  aes(x = tick_mid, y = kendall_tau, color = climate.condition, linetype = pair)
+) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "grey50") +
+  geom_line(linewidth = 0.6, alpha = 0.85) +
+  geom_point(aes(shape = sig_label), size = 1.8) +
+  scale_shape_manual(values = c("ns" = 1, "p < 0.05" = 16)) +
+  scale_color_brewer(palette = "Set2") +
+  facet_grid(`burn-cost` ~ `cycle-duration`, labeller = labeller(`cycle-duration` = cycle.labs, `burn-cost` = bc.labs), scales = "free_x") +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+
+
+```
+
+When looking at how self benefit relates to burning preference within climatic intervals, these outputs are fairly strongly positively correlated at the beginning of model run across all burning costs (Figure S\@ref(fig:bp-and-other-outputs-4)); because the amount of benefit to self is fairly constant across model run, this is consistent with benefit to self resulting in positive selection for burning behaviors. As the model progresses, particularly for low and no cost scenarios, we see reduced or negative correlations between burning preference and benefit to self, as the selective pressure is no longer necessary because burning preferences result in agents always performing burning behaviors.
+
+```{r bp-and-other-outputs-5, fig.cap="Correlation between proportion of others benefit and burning preference at the end of each climatic interval.", echo=FALSE, fig.height=6, fig.width=8, message=FALSE, warning=FALSE, out.width='100%'}
+
+mean(rates$end.bself.prop)
+sd(rates$end.bother.prop)
+
+summary_data = calc_kendall_pair(
+  rates, 
+  "end.mean.burn.prob", "end.bother.prop", 
+  "burning preference ~ other benefit", 
+  parameters = c("veg-cycle-start", "cycle-duration", "burn-cost")
+)
+
+ggplot(
+  summary_data %>% filter(`veg-cycle-start` == "\"productive\""),
+  aes(x = tick_mid, y = kendall_tau, color = climate.condition, linetype = pair)
+) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "grey50") +
+  geom_line(linewidth = 0.6, alpha = 0.85) +
+  geom_point(aes(shape = sig_label), size = 1.8) +
+  scale_shape_manual(values = c("ns" = 1, "p < 0.05" = 16)) +
+  scale_color_brewer(palette = "Set2") +
+  facet_grid(`burn-cost` ~ `cycle-duration`, labeller = labeller(`cycle-duration` = cycle.labs, `burn-cost` = bc.labs), scales = "free_x") +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+
+
+```
+
+Interestingly, we see that burning preferences are always highly positively correlated with benefit to others (Figure S\@ref(fig:bp-and-other-outputs-5)). This suggests that collective benefit of burning behaviors allows for further positive selection of this behavior, particularly at the end of model run when the impact of self benefit drops off. 
+
+## Positive evolution of burning behaviors with high burning costs
+One interesting model result is the evolution of high preference for burning behaviors under conditions where this behavior has a high cost - that is a cost that outweighs the energetic benefits gained. 
+
+```{r high-cost-burning-1, fig.cap="Trends of burning preference over time for model runs with high burning costs", echo=FALSE, fig.height=3, fig.width=6, message=FALSE, warning=FALSE, out.width='100%'}
+high.burn = sampled_data %>% filter(`burn-cost` == 300)
+
+ggplot(high.burn) +
+  geom_smooth(aes(x = ticks, y = mean.burn.prob, group = exp, 
+                  color = as.factor(`burn-cost`)), 
+              alpha = 0.01, linewidth = 0.05) +
+  geom_smooth(aes(x = ticks, y = mean.burn.prob), se = F, color = "black") +
+  geom_hline(yintercept = 0, linetype = "dotted")
+
+```
+
+
+```{r high-cost-burning-2, echo=TRUE, fig.height=4, fig.width=6, message=FALSE, warning=FALSE, out.width='100%'}
+length(unique((fits %>% filter(burn_cost == 300) %>% filter(mean.burn.prob < 0))$exp))/length(unique((fits %>% filter(burn_cost == 300))$exp))
+```
+
+Around 70% of these high cost scenarios result in negative preference for burning behaviors by the end of model run (Figure S\@ref(fig:high-cost-burning-1)). 
+
+```{r high-cost-burning-3, fig.cap="Burning preference at the end of the model run during high burning cost model scenarios", echo=FALSE, fig.height=3, fig.width=5, message=FALSE, warning=FALSE, out.width='100%'}
+#hist((high.burn %>% filter(ticks == 4000))$mean.burn.prob)
+
+ggplot(data %>% filter(`burn-cost` == 300) %>% filter(ticks == 4000)) +
+  geom_density(aes(x = mean.burn.prob)) +
+  facet_wrap(~ `movement-model`, labeller = label_both)
+
+```
+
+The final burning preference of the model during these high burning cost scenarios appears to be primarily related to the movement model that agents employ (Figure S\@ref(fig:high-cost-burning-3)). Under random walks, agents are more likely to develop increased burning preference. Under directed walks, the high cost of burning keeps preferences low or even negative. This is likely because the targeting of high yield patches allows agents to access enough energy without needing to engage in high cost behaviors.
+
+
+# Burnt landscape proportions
+
+```{r burnt-landscape-proportions-plots, fig.cap="Burnt landscape proportions over time", echo=FALSE, message=FALSE, warning=FALSE, out.width='100%', fig.height=8}
+
+ggplot(sampled_data %>% filter(`cycle-duration` == 100, `veg-cycle-start` == "\"productive\""), aes(x = ticks, y = burnt, color = `burn-cost`)) +
+  geom_jitter() +
+  geom_smooth(color = "black") +
+  facet_grid(`burn-cost` ~ `burn-veg-type-threshold` + `burnt-neighbor-limit`, 
+             labeller = labeller(
+               `burnt-neighbor-limit` = bn.labs,
+               `burn-veg-type-threshold` = bt.labs,
+               `burn-cost` = bc.labs
+             )) +
+  scale_color_brewer(palette = "Set2") +
+  geom_hline(yintercept = 0, linetype = "dotted") +
+  theme_bw() +
+  theme(legend.position = "bottom", 
+        strip.text = element_text(size = 7.5), 
+        axis.title = element_text(size = 7.5))
+
+```
+
+
+To understand how the different parameters affect the proportion of burnt landscape (*burnt*) during model run, we look at the proportion of burnt landscape reached by the end of model run. Because we are looking at proportions, we use a Beta regression to examine the effects of the model parameters and their interactions. 
+
+```{r veg-0-regressions-2, out.width = '100%', fig.height=4, echo=TRUE, message=FALSE, warning=FALSE}
+beta.data = data %>% filter(ticks == 4000) %>% 
+  select_at(c("ticks", "burnt", parameters)) %>%
+  mutate(across(parameters, as.factor))
+
+f_main <- as.formula(paste("burnt ~", paste(sprintf("`%s`", parameters), collapse = " + ")))
+f_2way <- update(f_main, . ~ (.)^2)
+
+fit_main <- betareg(f_main, data = beta.data, na.action = na.fail)
+fit_2way <- betareg(f_2way, data = beta.data, na.action = na.fail)
+
+lrtest(fit_main, fit_2way)
+
+main_terms = attr(terms(fit_main), "term.labels")[attr(terms(fit_main), "order") == 1]
+main_ll = as.numeric(logLik(fit_main))
+main_aic = AIC(fit_main)
+
+main_drop_df <- map_df(main_terms, function(t) {
+  mod_drop <- update(fit_main, as.formula(sprintf(". ~ . - %s", t)))
+  lr <- lrtest(mod_drop, fit_main)
+  d_ll <- main_ll - as.numeric(logLik(mod_drop))
+  
+  data.frame(
+    term = t,
+    model_used = "fit_main",
+    order = 1,
+    df = lr[2, "Df"],
+    deltaLogLik = d_ll,
+    LL_per_df = d_ll / lr[2, "Df"],
+    deltaAIC = AIC(mod_drop) - main_aic,
+    p_value = lr[2, "Pr(>Chisq)"],
+    stringsAsFactors = FALSE
+  )
+})
+
+int2_terms <- attr(terms(fit_2way), "term.labels")[attr(terms(fit_2way), "order") == 2]
+int2_ll <- as.numeric(logLik(fit_2way))
+int2_aic <- AIC(fit_2way)
+
+int2_drop_df <- map_df(int2_terms, function(t) {
+  mod_drop <- update(fit_2way, as.formula(sprintf(". ~ . - %s", t)))
+  lr <- lrtest(mod_drop, fit_2way)
+  d_ll <- int2_ll - as.numeric(logLik(mod_drop))
+  
+  data.frame(
+    term = t,
+    model_used = "fit_2way",
+    order = 2,
+    df = lr[2, "Df"],
+    deltaLogLik = d_ll,
+    LL_per_df = d_ll / lr[2, "Df"],
+    deltaAIC = AIC(mod_drop) - int2_aic,
+    p_value = lr[2, "Pr(>Chisq)"],
+    stringsAsFactors = FALSE
+  )
+})
+
+combined_drop_df <- bind_rows(main_drop_df, int2_drop_df) %>%
+  arrange(desc(deltaAIC))
+
+knitr::kable(combined_drop_df, digits = 4)
+
+```
+
+To evaluate the contribution of each predictor, we fit nested models dropping one term or interaction at a time and compare the resulting model using AIC. The top terms are burning costs and burning limits/constraints, followed by those parameters with *movement-model* and *veg-cycle-start* as interactions. 
+
+
+```{r veg-0-regressions-results-1, out.width = '100%', fig.height=4, echo=TRUE, message=FALSE, warning=FALSE}
+broom::tidy(fit_2way) %>%
+  filter(component == "mu") %>%
+  select(term, estimate, std.error, p.value) %>%
+  filter(term %in% c(
+    "`veg-cycle-start`\"unproductive\"",
+    "`movement-model`\"Directed Walk\"",
+    "`burnt-neighbor-limit`4", 
+    "`burnt-neighbor-limit`8", 
+    "`burn-veg-type-threshold`7", 
+    "`burn-cost`100", 
+    "`burn-cost`200", 
+    "`burn-cost`300"
+  ))
+```
+
+
+When we look at the effects of these parameters, we see that starting in an unproductive cycle reduces the final proportion of burnt landscape, likely because this means the model also ends in an unproductive cycle. As for the burning cost/limit parameters, we see the same effects as the previous analyses, where increased costs result in less burnt landscape and relaxed limits result in more burnt landscape at the end of model run. We can also see that directed walks, compared to random walks, slightly increase the proportion of burnt landscape, suggesting that directed walks allow for overall more burning events.
+
+```{r veg-0-regressions-3, fig.cap="Proportions of landscape that are burnt by the end model run for different model parameters", echo=FALSE, fig.height=5, message=FALSE, warning=FALSE, out.width='100%'}
+ggarrange(
+  ggplot(data %>% filter(ticks == 4000)) +
+    geom_boxplot(aes(x = `burn-cost`, y = burnt, color = `burn-cost`)) +
+    facet_grid(`cycle-duration` ~ `veg-cycle-start`, labeller = labeller(`cycle-duration` = cycle.labs, `veg-cycle-start` = start.labs)) +
+    scale_color_brewer(palette = "Set2"), 
+  ggplot(data %>% filter(ticks == 4000)) +
+    geom_boxplot(aes(x = `burnt-neighbor-limit`, y = burnt, color = `burnt-neighbor-limit`)) +
+    facet_grid(`cycle-duration` ~ `veg-cycle-start`, labeller = labeller(`cycle-duration` = cycle.labs, `veg-cycle-start` = start.labs)),
+  legend = "bottom", ncol=2, nrow=1
+)
+
+```
+
+This is more obvious when we visualize it in Figure S\@ref(fig:veg-0-regressions-3), with lower costs and relaxed limits resulting in very high proportions of burning landscape, consistent with the effects of these parameters on average burning preferences. 
+
+
+# Spatial clustering of resource values
+
+Spatial clustering (and its converse spatial heterogeneity) of resource values is assessed via Moran's I values. We limit our analysis to those significant values of Moran's I to assess the degree of clustering (positive values) or dispersion (negative values). 
+
+
+```{r morans-i-regression-1, echo=TRUE, fig.height=4, fig.width=8, message=FALSE, warning=FALSE, out.width="100%"}
+veg.data = veg.data %>%
+  rename(
+    cycle_duration = `cycle-duration`, 
+    veg_cycle_start = `veg-cycle-start`,
+    veg_distribution = `veg-distribution`,
+    burn_cost = `burn-cost`, 
+    burn_veg_type_threshold = `burn-veg-type-threshold`, 
+    burnt_neighbor_limit = `burnt-neighbor-limit`, 
+    movement_model = `movement-model`
+  )
+
+reg_data = veg.data %>% filter(ticks == 3950) %>%
+  filter(!is.na(morans.i))
+
+art_vc = ARTool::art(morans.i ~ veg_cycle_start * cycle_duration * veg_distribution * burn_cost * burn_veg_type_threshold * burnt_neighbor_limit * movement_model, data = reg_data)
+anova_vc = anova(art_vc)
+sig_effects_vc = subset(anova_vc, `Pr(>F)` < 0.05)
+
+es_vc = effectsize::eta_squared(sig_effects_vc, partial = T)
+es_ranked_vc = es_vc[order(-es_vc$Eta2_partial), ]
+
+es_ranked_vc %>% 
+  filter(Eta2_partial > 0.10) %>%
+  knitr::kable()
+
+```
+
+Performing an aligned ranks transformation ANOVA on the final Moran's I value of each model run, we can see that burning costs and movement model have the greatest effects on resulting clustering of resource values by the end of model run. Interestingly, the underlying distribution of maximum potential resource value for patches (*veg-distribution*) has essentially no impact on spatial clustering of resource values relative to the other parameters, and even the highest effect size scores are only when this underlying distribution is included in an interaction term. 
+
+```{r morans-i-regression-2,  echo=TRUE, fig.height=4, fig.width=8, message=FALSE, warning=FALSE,out.width="100%"}
+
+knitr::kable(ARTool::art.con(art_vc, "burn_cost:movement_model", adjust = "tukey"))
+```
+
+With post-hoc Tukey comparisons, we can see that there are significant differences in the final clustering of resource values across all the different combinations of the movement model and burning cost parameters, except for at the highest burning cost.
+
+```{r morans-i-regression-3, fig.cap="Spatial autocorrelation of resource values over model run by burning cost and movement models", echo=FALSE, fig.height=4, fig.width=8, message=FALSE, warning=FALSE,out.width="100%"}
+ggplot(veg.data) +
+  geom_jitter(aes(x = ticks, y = morans.i, group = ticks, 
+                  color = burn_cost), alpha = 0.1, size = 0.25) +
+  geom_smooth(mapping = aes(x = ticks, y = morans.i, color = burn_cost)) +
+  facet_wrap(~movement_model) +
+  scale_color_brewer(palette = "Set2",
+                     labels = label_dictionary(bc.labs))
+
+```
+
+When we look at how resource value clustering changes over time with different burning costs (*burn-cost*) and different movement models, it is clear that directed walks result in a faster rate of decline in spatial clustering than random walks across all burning costs (Figure S\@ref(fig:morans-i-regression-3)). This is consistent with above results that directed walks result in faster rates of increase in burning preference and more burnt patches over time. We can also see that directed walks allow spatial autocorrelation becoming more dispersed (negative values) by the end of model run, when burning costs are low/none. 
+
+```{r morans-i-by-burn-limits, fig.cap="Trends in spatial autocorrelation of resource values across model run by parameters for burning costs, movement models and restrictions of burning behaviors", echo=FALSE, fig.height=5, fig.width=8.5, message=FALSE, warning=FALSE, out.width='100%'}
+plot.data = veg.data %>% 
+  filter(p.value < 0.05) %>% 
+  filter(cycle_duration == 100) %>% 
+  filter(veg_cycle_start == "\"productive\"")
+plot.data$burn_cost = as.factor(plot.data$burn_cost)
+
+ggplot(plot.data) +
+  geom_jitter(data = plot.data %>% filter(burn_cost == 0), 
+              mapping = aes(x = ticks, y = morans.i, group = ticks, 
+                            color = burn_cost), alpha = 0.1, size = 0.25) +
+  geom_jitter(data = plot.data %>% filter(burn_cost == 100), 
+              mapping = aes(x = ticks, y = morans.i, group = ticks, 
+                            color = burn_cost), alpha = 0.1, size = 0.25) +
+  geom_jitter(data = plot.data %>% filter(burn_cost == 200), 
+              mapping = aes(x = ticks, y = morans.i, group = ticks, 
+                            color = burn_cost), alpha = 0.1, size = 0.25) +
+  geom_jitter(data = plot.data %>% filter(burn_cost == 300), 
+              mapping = aes(x = ticks, y = morans.i, group = ticks, 
+                            color = burn_cost), alpha = 0.1, size = 0.25) +
+  geom_smooth(mapping = aes(x = ticks, y = morans.i, color = burn_cost)) +
+  facet_grid(movement_model ~ burnt_neighbor_limit , 
+             labeller = labeller(burnt_neighbor_limit = bn.labs,
+                                 burn_veg_type_threshold = bt.labs,
+                                 movement_model = move.labs)) +
+  labs(color = "", y = "Global Moran's I of vegetation types") +
+  scale_color_brewer(palette = "Set2",
+                     labels = label_dictionary(bc.labs)) +
+  theme(legend.position = "bottom", 
+        strip.text = element_text(size = 6.5), 
+        axis.text = element_text(size = 6.5))
+
+rm(list = c("plot.data"))
+```
+
+There are also differing trends based on spatial limits and limits on burning behaviors. When patches can only be burned with 4 or fewer burnt neighbors (*burnt-neighbor-limit*), spatial clustering of resource values is much more decreased (Figure S\@ref(fig:morans-i-by-burn-limits)), particularly for lower burning costs that allow for more burning to occur. 
+
+# Resource value diversity
+
+Resource value diversity was measured by Shannon's Diversity Index. This metric considers the proportional abundances of resources values to indicate whether one value dominates or if abundances are more evenly spread across all types. A SDI value of 0 indicates a lack of diversity with abundance being concentrated in a single value Higher SDI values indicate more diversity of resource values.
+
+```{r veg-diversity-change, fig.cap="Shannon's Diversity of resource values over model run by burning cost and movement models", echo=FALSE, fig.height=4, fig.width=8, message=FALSE, warning=FALSE,out.width="100%"}
+ggplot(veg.data) +
+  geom_jitter(aes(x = ticks, y = shannon.div, group = ticks, 
+                  color = burn_cost), alpha = 0.1, size = 0.25) +
+  geom_smooth(mapping = aes(x = ticks, y = shannon.div, color = burn_cost)) +
+  facet_wrap(~movement_model) +
+  scale_color_brewer(palette = "Set2",
+                     labels = label_dictionary(bc.labs))
+
+```
+
+```{r veg-diversity-distribution, fig.cap="Distribution of resource type diversity by movement model", echo=FALSE, fig.height=4, message=FALSE, warning=FALSE, out.width='100%'}
+
+ggplot(veg.data) +
+  geom_density(aes(x = shannon.div, color = movement_model))
+
+```
+
+The distribution of this metric is bimodal across model runs. This bimodality is caused by the different movement models used: directed walks result in less diversity than random walks (Figure S\@ref(fig:veg-diversity-distribution)). For this reason, we consider the effects of the other parameters for model runs with random and directed walks separately. 
+
+## Resource diversity under random walks
+
+```{r veg-diversity-viz, echo=TRUE, fig.height=3, message=FALSE, warning=FALSE, out.width='100%', fig.cap = "Smoothed trend lines for resource diversity over model run for each individual experiment run with random walks."}
+veg.data.r = veg.data %>% filter(movement_model == "\"Random Walk\"")
+reg.params = c(
+  "cycle_duration",  
+  "veg_cycle_start", 
+  "veg_distribution", 
+  "burnt_neighbor_limit", 
+  "burn_cost", 
+  "burn_veg_type_threshold"
+)
+veg.data.r[,reg.params] = lapply(veg.data.r [,reg.params], as.factor)
+
+ggplot(veg.data.r) +
+  geom_smooth(aes(x = ticks, y = shannon.div, color = exp), se = F, alpha = 0.5)+
+  guides(color = "none")
+
+```
+
+When we visualize the trends in resource diversity (Figure S\@ref(fig:veg-diversity-viz)), we can see that some exhibit a peak followed by a steep decline whereas others seem to slowly increase over time. To understand how the model parameters affect these trends, we look at how parameters impact the peak and ending value of diversity as well as the tick when diversity peaks using ART ANOVAs and $\eta^{2}$ values. 
+
+```{r veg-r-art-anova, echo=TRUE, fig.height=3, message=FALSE, warning=FALSE, out.width='100%'}
+fits_rw = veg.data.r %>%
+  group_by_at(c("exp", reg.params)) %>%
+  group_modify(~ {
+    data.frame(
+      peak_value = .[which.max(.$shannon.div),]$shannon.div,
+      peak_tick = .[which.max(.$shannon.div),]$ticks,
+      end_value = .[which(.$ticks == 3950),]$shannon.div
+    )
+  }) %>%
+  ungroup() %>%
+  mutate(peaked = ifelse(peak_tick < 4000, 1, 0))
+
+art_vd = ARTool::art(peak_tick ~ cycle_duration * veg_distribution * burn_cost * burn_veg_type_threshold * burnt_neighbor_limit, data = fits_rw)
+anova_vd = anova(art_vd)
+sig_effects_vd = subset(anova_vd, `Pr(>F)` < 0.05)
+
+es_vd = effectsize::eta_squared(sig_effects_vd, partial = T)
+es_ranked_vd = es_vd[order(-es_vd$Eta2_partial), ]
+es_ranked_vd %>% 
+  filter(Eta2_partial > 0.10) %>%
+  knitr::kable()
+
+art_pv = ARTool::art(peak_value ~ cycle_duration * veg_distribution * burn_cost * burn_veg_type_threshold * burnt_neighbor_limit, data = fits_rw)
+anova_pv = anova(art_pv)
+sig_effects_pv = subset(anova_pv, `Pr(>F)` < 0.05)
+
+es_pv = effectsize::eta_squared(sig_effects_pv, partial = T)
+es_ranked_pv = es_pv[order(-es_pv$Eta2_partial), ]
+es_ranked_pv %>% 
+  filter(Eta2_partial > 0.10) %>%
+  knitr::kable()
+
+art_ev = ARTool::art(end_value ~ cycle_duration * veg_distribution * burn_cost * burn_veg_type_threshold * burnt_neighbor_limit, data = fits_rw)
+anova_ev = anova(art_ev)
+sig_effects_ev = subset(anova_ev, `Pr(>F)` < 0.05)
+
+es_ev = effectsize::eta_squared(sig_effects_ev, partial = T)
+es_ranked_ev = es_ev[order(-es_ev$Eta2_partial), ]
+es_ranked_ev %>% 
+  filter(Eta2_partial > 0.10) %>%
+  knitr::kable()
+
+
+```
+
+The results of the ART ANOVA analyses demonstrate that the parameters that control burning behaviors have the largest effects on resource diversity when agents perform random walks. 
+
+
+```{r veg-diversity-art-anova-post-hoc-1, echo=TRUE, fig.height=3, message=FALSE, warning=FALSE, out.width='100%', fig.cap = "Comparison of tick where resource diversity peaks in model run by burning costs and limits."}
+knitr::kable(ARTool::art.con(art_vd, "burn_cost", adjust = "tukey"))
+knitr::kable(ARTool::art.con(art_vd, "burnt_neighbor_limit", adjust = "tukey"))
+
+
+ggplot(fits_rw) +
+  geom_boxplot(aes(x = burn_cost, y = peak_tick, group = burn_cost)) +
+  facet_wrap(~ burnt_neighbor_limit, labeller = label_both)
+
+```
+
+Post-hoc Tukey tests show that increasing burn costs increases the time to peak diversity, whereas relaxing burning limits and costs causes resource diversity to peak early and then decline as seen in the graph above (Figure S\@ref(fig:veg-diversity-viz)). This is likely related to the fact that a burn cost or burning limits reduce the amount of burning events that occur over the course of model run, allowing for a landscape that is not dominated by burnt patches.
+
+```{r veg-diversity-art-anova-post-hoc-2, echo=TRUE, fig.height=3, message=FALSE, warning=FALSE, out.width='100%', fig.cap = "Comparison of resource diversity value at its peak in model run by burning costs."}
+knitr::kable(ARTool::art.con(art_pv, "burn_cost", adjust = "tukey"))
+
+
+ggplot(fits_rw) +
+  geom_boxplot(aes(x = burn_cost, y = peak_value, group = burn_cost)) 
+
+```
+As shown above, it is the different values of burning cost that produce the most significant differences in the peak value of resource diversity. We can also see that high burn costs limit the peak value that diversity can achieve (Figure S\@ref(fig:veg-diversity-art-anova-post-hoc-2)), likely because not many burning events are occurring to introduce variation in the resource values available on the landscape.
+
+```{r veg-diversity-art-anova-post-hoc-3, echo=TRUE, fig.height=4, message=FALSE, warning=FALSE, out.width='100%', fig.cap = "Comparison of resource diversity value at end of model run by burning costs and limits."}
+knitr::kable(ARTool::art.con(art_ev, "burn_cost", adjust = "tukey"))
+knitr::kable(ARTool::art.con(art_ev, "burnt_neighbor_limit", adjust = "tukey"))
+
+
+ggplot(fits_rw) +
+  geom_boxplot(aes(x = burnt_neighbor_limit, y = end_value, group = burnt_neighbor_limit)) +
+  facet_wrap(~ burn_cost, labeller = label_both)
+
+```
+Despite the peak limit, high burning costs allow the model to achieve higher end values of resource diversity (Figure S\@ref(fig:veg-diversity-art-anova-post-hoc-3)) because these model runs do not experience the steep drop in diversity as more of the landscape becomes burnt. 
+
+## Resource diversity under directed walks
+
+```{r veg-diversity-dw-viz, echo=TRUE, fig.height=3, message=FALSE, warning=FALSE, out.width='100%', fig.cap = "Smoothed trend lines for resource diversity over model run for each individual experiment run with directed walks."}
+veg.data.d = veg.data %>% filter(movement_model == "\"Directed Walk\"")
+reg.params = c(
+  "cycle_duration",  # 100, 250
+  "veg_cycle_start", # productive, unproductive
+  "veg_distribution", # random, clustered
+  "burnt_neighbor_limit", # 1, 4, 8
+  "burn_cost", # 0, 50
+  "burn_veg_type_threshold"
+)
+veg.data.d[,reg.params] = lapply(veg.data.d[,reg.params], as.factor)
+
+ggplot(veg.data.d) +
+  geom_smooth(aes(x = ticks, y = shannon.div, color = exp), se = F, alpha = 0.5)+
+  guides(color = "none")
+
+```
+With directed walks, we have overall decreased resource diversity, but similar kinds of curves (Figure S\@ref(fig:veg-diversity-dw-viz)), so we can apply the same analysis as above.
+
+```{r veg-d-art-anova, echo=TRUE, fig.height=3, message=FALSE, warning=FALSE, out.width='100%'}
+fits_dw = veg.data.d %>%
+  group_by_at(c("exp", reg.params)) %>%
+  group_modify(~ {
+    data.frame(
+      peak_value = .[which.max(.$shannon.div),]$shannon.div,
+      peak_tick = .[which.max(.$shannon.div),]$ticks,
+      end_value = .[which(.$ticks == 3950),]$shannon.div
+    )
+  }) %>%
+  ungroup() %>%
+  mutate(peaked = ifelse(peak_tick < 3950, 1, 0))
+
+art_vd = ARTool::art(peak_tick ~ cycle_duration * veg_distribution * burn_cost * burn_veg_type_threshold * burnt_neighbor_limit, data = fits_dw)
+anova_vd = anova(art_vd)
+sig_effects_vd = subset(anova_vd, `Pr(>F)` < 0.05)
+
+es_vd = effectsize::eta_squared(sig_effects_vd, partial = T)
+es_ranked_vd = es_vd[order(-es_vd$Eta2_partial), ]
+es_ranked_vd %>% 
+  filter(Eta2_partial > 0.10) %>%
+  knitr::kable()
+
+art_pv = ARTool::art(peak_value ~ cycle_duration * veg_distribution * burn_cost * burn_veg_type_threshold * burnt_neighbor_limit, data = fits_dw)
+anova_pv = anova(art_pv)
+sig_effects_pv = subset(anova_pv, `Pr(>F)` < 0.05)
+
+es_pv = effectsize::eta_squared(sig_effects_pv, partial = T)
+es_ranked_pv = es_pv[order(-es_pv$Eta2_partial), ]
+es_ranked_pv %>% 
+  filter(Eta2_partial > 0.10) %>%
+  knitr::kable()
+
+art_ev = ARTool::art(end_value ~ cycle_duration * veg_distribution * burn_cost * burn_veg_type_threshold * burnt_neighbor_limit, data = fits_dw)
+anova_ev = anova(art_ev)
+sig_effects_ev = subset(anova_ev, `Pr(>F)` < 0.05)
+
+es_ev = effectsize::eta_squared(sig_effects_ev, partial = T)
+es_ranked_ev = es_ev[order(-es_ev$Eta2_partial), ]
+es_ranked_ev %>% 
+  filter(Eta2_partial > 0.10) %>%
+  knitr::kable()
+
+
+```
+
+
+Overall with directed walks, we get very similar relative effect sizes for most of the parameters, with burning costs/limits coming out as the most impactful. 
+
+```{r veg-diversity-dw-art-anova-post-hoc-1, echo=TRUE, fig.height=3, message=FALSE, warning=FALSE, out.width='100%', fig.cap = "Comparison of tick where resource diversity peaks in model run by burning costs and limits."}
+knitr::kable(ARTool::art.con(art_vd, "burn_cost", adjust = "tukey"))
+knitr::kable(ARTool::art.con(art_pv, "burnt_neighbor_limit", adjust = "tukey"))
+
+ggplot(fits_dw) +
+  geom_boxplot(aes(x = burn_cost, y = peak_tick, group = burn_cost)) +
+  facet_wrap(~ burnt_neighbor_limit, labeller = label_both)
+
+```
+For directed walks, we again see that low burn costs results in relatively early peaks in diversity when other burning limits are relaxed (Figure S\@ref(fig:veg-diversity-dw-art-anova-post-hoc-1)). Interestingly, strict burning limits and high burn costs do not follow the pattern as would be expected, but this is likely just an artifact of peak identification on a trend line that have little variation.
+
+```{r veg-diversity-d-art-anova-post-hoc-2, echo=TRUE, fig.height=3, message=FALSE, warning=FALSE, out.width='100%', fig.cap = "Comparison of vegetation diversity value at its peak in model run by burning costs and limits."}
+knitr::kable(ARTool::art.con(art_pv, "burn_cost", adjust = "tukey"))
+knitr::kable(ARTool::art.con(art_pv, "burnt_neighbor_limit", adjust = "tukey"))
+
+
+ggplot(fits_dw) +
+  geom_boxplot(aes(x = burn_cost, y = peak_value, group = burn_cost)) +
+  facet_wrap(~ burnt_neighbor_limit, labeller = label_both)
+
+```
+Comparison of peak values of resource diversity have the same patterns as with random walks, even across the different values of burning limits.
+
+```{r veg-diversity-d-art-anova-post-hoc-3, echo=TRUE, fig.height=4.5, message=FALSE, warning=FALSE, out.width='100%', fig.cap = "Comparison of vegetation diversity value at end of model run by burning costs and limits."}
+knitr::kable(ARTool::art.con(art_ev, "burn_cost:burnt_neighbor_limit", adjust = "tukey"))
+knitr::kable(ARTool::art.con(art_ev, "burn_veg_type_threshold:burnt_neighbor_limit", adjust = "tukey"))
+
+
+ggplot(fits_rw) +
+  geom_boxplot(aes(x = burn_cost, y = end_value, group = burn_cost)) +
+  facet_grid(burn_veg_type_threshold~ burnt_neighbor_limit, labeller = label_both)
+
+```
+The limits on burning behaviors have more exaggerated effects with directed walks (Figures S\@ref(fig:veg-diversity-d-art-anova-post-hoc-3)). We can again see clearly that more burning events (which is what occurs with lower burning costs and relaxed burning restrictions) significantly reduces overall resource diversity by the end of model run.
+
+
+```{r veg-diversity-regression-3, echo=FALSE, fig.height=3, message=FALSE, warning=FALSE, out.width='100%'}
+rm(list = c("fits_dw", "fits_rw", 
+            "veg.data.r", "veg.data.d"))
+```
+
+# Burning behaviors and resource distributions
+
+The above results demonstrate that resource spatial autocorrelation and resource diversity primarily controlled by the restrictions and cost of burning behaviors; we have also shown that these parameters also control the evolution of burning behaviors across model run. For this reason, we were interested in how burning behaviors, as measured by average burning preferences, are related to resource distributions during model run. We assessed these with non-parametric Kendall's tau correlations.
+
+```{r burn-veg-correlations-1, fig.cap="Correlations between burning preference and resource spatial autocorrelation for model runs with short climatic cycles that start in a productive period", fig.show="hold", fig.height=5, fig.width=8, echo=FALSE, message=FALSE, warning=FALSE, out.width='100%'}
+
+summary_data =  bind_rows(
+  calc_kendall_pair(
+    rates %>% filter(`cycle-duration` == 100, `veg-cycle-start` == "\"productive\""), 
+    "avg.mean.burn.prob", "mean_morans_i", 
+    "burning preference ~ Moran's I", 
+    parameters = c("burn-cost", "movement-model")
+  ),
+   calc_kendall_pair(
+    rates %>% filter(`cycle-duration` == 100, `veg-cycle-start` == "\"productive\""), 
+    "avg.mean.burn.prob", "mean_div", 
+    "burning preference ~ Shannon's Diversity", 
+    parameters = c("burn-cost", "movement-model")
+  )
+)
+
+ggplot(
+    summary_data %>% filter(pair == "burning preference ~ Moran's I"),
+    aes(x = tick_mid, y = kendall_tau, color = climate.condition)
+  ) +
+    geom_hline(yintercept = 0, linetype = "dashed", color = "grey50") +
+    geom_line(linewidth = 0.6, alpha = 0.85) +
+    geom_point(aes(shape = sig_label), size = 1.8) +
+    scale_shape_manual(values = c("ns" = 1, "p < 0.05" = 16)) +
+    scale_color_brewer(palette = "Set2") +
+    facet_grid(`movement-model` ~ `burn-cost`, labeller = labeller(`burn-cost` = bc.labs, `movement-model` = move.labs)) +
+    theme_minimal() +
+    theme(legend.position = "bottom", legend.box = "vertical")
+
+```
+
+We see clear differences in the correlations between burning preferences (*mean.burn.prob*) and resource Moran's I between the movement models (Figure S\@ref(fig:burn-veg-correlations-1)). With random walks, these outputs are weakly negatively correlated, compared to directed walks, where at low to medium burning costs, we see increasingly positive correlations across model run. This is interesting because, as seen above, Moran's I decreases across model run with directed walks and burning costs are typically increasing during model run. However, because we are calculating the Kendall's tau values at specific moments in time during model run, these positive correlations tell us that higher burning preference (and therefore high burning rates) is correlated with higher values of Moran's I, or less dispersion, compared to other runs at that time point. 
+
+```{r burn-veg-correlations-2, fig.cap="Correlations between burning preference and resource diversity for model runs with short climatic cycles that start in a productive period", fig.show="hold", fig.height=5, fig.width=8, echo=FALSE, message=FALSE, warning=FALSE, out.width='100%'}
+ggplot(
+    summary_data %>% filter(pair == "burning preference ~ Shannon's Diversity"),
+    aes(x = tick_mid, y = kendall_tau, color = climate.condition)
+  ) +
+    geom_hline(yintercept = 0, linetype = "dashed", color = "grey50") +
+    geom_line(linewidth = 0.6, alpha = 0.85) +
+    geom_point(aes(shape = sig_label), size = 1.8) +
+    scale_shape_manual(values = c("ns" = 1, "p < 0.05" = 16)) +
+    scale_color_brewer(palette = "Set2") +
+    facet_grid(`movement-model` ~ `burn-cost`, labeller = labeller(`burn-cost` = bc.labs, `movement-model` = move.labs), scales = "free_x") +
+    theme_minimal() +
+    theme(legend.position = "bottom", legend.box = "vertical")
+```
+For Shannon's Diversity, we again see clear differences between random and directed walks (Figure S\@ref(fig:burn-veg-correlations-2)), with negative correlations at low to medium burning costs with the former and mostly positive correlations in the latter case.  These negative correlations reflect the fact that higher burning preferences and therefore more burning behaviors result in large amounts of burnt landscape, which reduces overall diversity of resource values across the landscape. 
+
+```{r burn-veg-correlations-3, fig.cap="Correlations between burning preference and burnt landscape proportions for model runs with short climatic cycles that start in a productive period", fig.show="hold", fig.height=5, fig.width=8, echo=FALSE, message=FALSE, warning=FALSE, out.width='100%'}
+summary_data = calc_kendall_pair(
+    rates %>% filter(`cycle-duration` == 100, `veg-cycle-start` == "\"productive\""), 
+    "avg.mean.burn.prob", "mean_burnt", 
+    "burning preference ~ burnt landscape", 
+    parameters = c("burn-cost", "movement-model")
+  )
+
+ggplot(
+    summary_data,
+    aes(x = tick_mid, y = kendall_tau, color = climate.condition)
+  ) +
+    geom_hline(yintercept = 0, linetype = "dashed", color = "grey50") +
+    geom_line(linewidth = 0.6, alpha = 0.85) +
+    geom_point(aes(shape = sig_label), size = 1.8) +
+    scale_shape_manual(values = c("ns" = 1, "p < 0.05" = 16)) +
+    scale_color_brewer(palette = "Set2") +
+    facet_grid(`movement-model` ~ `burn-cost`, labeller = labeller(`burn-cost` = bc.labs, `movement-model` = move.labs), scales = "free_x") +
+    theme_minimal() +
+    theme(legend.position = "bottom", legend.box = "vertical")
+```
+
+We can confirm this with consistent strong positive correlations between burning preferences and burnt landscape proportions across model runs regardless of burning costs or movement model (Figure S\@ref(fig:burn-veg-correlations-3)). 
+
+# Forager mobility
+
+In the model, foragers can adjust how many steps they take during a foraging bout if they determine they will meet their energy requirements with fewer steps. Movement in the model is, therefore, patterned primarily by the energy available in the gridded landscape, which is determined by whether the model is in a productive or unproductive climatic period and how long those climatic periods last.
+
+```{r fm-viz, fig.cap="Trends in average steps per foraging bout across model run", echo=FALSE, message=FALSE, warning=FALSE, out.width="100%"}
+ggplot(sampled_data %>% filter(ticks > 0)) +
+  # geom_point(aes(x = ticks, y = mean.fm, color = `movement-model`), 
+  # alpha = 0.01, size = 0.1) +
+  geom_smooth(aes(x = ticks, y = mean.fm, color = `movement-model`), 
+              method = "gam") +
+  #geom_hline(yintercept = 0, linetype = "dotted") +
+  facet_grid(`cycle-duration` ~ `veg-cycle-start`, 
+             labeller = label_both) +
+  scale_color_colorblind(labels = c("Directed Walk", "Random Walk"))
+
+```
+
+We can see in Figure S\@ref(fig:fm-viz) that there is an overall decrease in steps per foraging bout across model run. However, as we can see from the end of the curves, there is decreased movement during productive periods and an increase in movement during unproductive periods of the model. This is more smoothed when cycle duration is shorter.
+
+```{r fm-viz-3, fig.cap="Average number of steps per foraging bout at the beginning of each climatic interval across model run", echo=FALSE, message=FALSE, warning=FALSE, out.width="100%", fig.height=5.5}
+ggplot(rates %>% 
+         filter(`veg-cycle-start` == "\"productive\"")) +
+  geom_boxplot(aes(x = tick_range, y = start.mean.fm, 
+                   color = climate.condition)) +
+  facet_grid(`movement-model`~ `cycle-duration`, 
+             scales = "free", 
+             labeller = labeller(
+               `movement-model` = move.labs, 
+               `cycle-duration` = cycle.labs
+             )) +
+  scale_color_brewer(palette = "Set2") +
+  theme(legend.position = "bottom", 
+        axis.text.x = element_text(angle = 90, size = 6, hjust = 1))
+
+```
+The overall decrease in mobility across model run appears to be primarily caused by steep dips in mobility at the beginning of each productive interval (Figure S\@ref(fig:fm-viz-3)), although we can also see slight decreases in the average number of steps taken during unproductive intervals as well at the end of model run. We can also see that the majority of change in amount of movement occurs in the beginning of model run. 
+
+```{r fm-viz-4, fig.cap="Average number of steps per foraging bout in the last climatic cycle of model run", echo=FALSE, message=FALSE, warning=FALSE, out.width="100%", fig.height=5}
+final_raw_values <- rates %>%
+  group_by(across(all_of(c("exp", "climate.condition", parameters)))) %>%
+  slice_max(order_by = tick_mid, n = 1, with_ties = FALSE) %>%
+  ungroup()
+
+p2 <- ggplot(
+  final_raw_values,
+  aes(
+    x = factor(`burn-cost`),
+    y = avg.mean.fm,
+    color = factor(`burn-cost`),
+    fill = factor(`burn-cost`),
+    group = interaction(`burn-cost`, climate.condition)
+  )
+) +
+  geom_violin(
+    aes(alpha = climate.condition),
+    position = position_dodge(width = 0.78),
+    scale = "width",
+    trim = TRUE,
+    linewidth = 0.4
+  ) +
+  stat_summary(
+    aes(shape = climate.condition),
+    position = position_dodge(width = 0.78),
+    fun.data = median_hilow,
+    fun.args = list(conf.int = 0.95),
+    size = 0.5,
+    linewidth = 0.7
+  ) +
+  facet_grid(
+    ~ `movement-model`,
+    labeller = labeller(`movement-model` = move.labs)
+  ) +
+  labs(
+    x = "Burn Cost",
+    y = "Final Average Steps per Foraging Bout",
+    color = NULL,
+    fill = NULL,
+    alpha = "Climate Condition",
+    shape = "Climate Condition"
+  ) +
+  scale_color_brewer(
+    palette = "Set2",
+    labels = label_dictionary(bc.labs)
+  ) +
+  scale_fill_brewer(
+    palette = "Set2",
+    labels = label_dictionary(bc.labs)
+  ) +
+  scale_alpha_manual(values = c("productive" = 0.55, "unproductive" = 0.15)) +
+  scale_shape_manual(values = c("productive" = 16, "unproductive" = 17)) +
+  theme_bw() +
+  theme(
+    legend.position = "bottom",
+    legend.box = "vertical",
+    legend.text = element_text(size = 7.5),
+    legend.title = element_text(size = 7.5),
+    strip.text = element_text(size = 7.5),
+    axis.title = element_text(size = 7.5)
+  )
+
+plot(p2)
+
+summary((data %>% filter(ticks == 4000))$low.fm)
+```
+Despite this reduction in the amount of change, we do see reduced mobility by the end of model run in nearly every model scenario (Figure S\@ref(fig:fm-viz-4)), with some foragers taking only 6 or 7 steps by the end of model run (see -1 standard deviation value (*low.fm*)).
+
+## Effects of model parameters on forager mobility
+
+To understand how model parameters affected forager mobility, we chose to investigate the difference between the average minimum steps per foraging bout (average -1 SD value) achieved at the end of model run and the upper limit on forager steps imposed by the model parameters (for this manuscript, this value is 10). We scale this reduction in steps between 0 and 1 to use a zero-inflated beta regression to see how the other parameters affect forager movement while controlling for starting vegetation state and cycle duration to deal with the model end effects seen above.
+
+```{r fm-mm-regs, echo=TRUE, message=FALSE, warning=FALSE, out.width="100%"}
+reg.parameters = c(
+  "veg-distribution", 
+  "burnt-neighbor-limit",
+  "burn-cost", 
+  "burn-veg-type-threshold", 
+  "movement-model" 
+)
+
+reg.data = data %>%
+  filter(ticks == 4000) %>%
+  select(ticks, mean.fm, low.fm, all_of(reg.parameters), `cycle-duration`, `veg-cycle-start`) %>%
+  mutate(
+    across(c(all_of(reg.parameters), `cycle-duration`, `veg-cycle-start`), as.factor),
+    prop_reduction = (10 - low.fm) / 10
+  )
+
+# ggplot(reg.data) +
+#   geom_density(aes(x = prop_reduction)) +
+#   facet_grid(`cycle-duration` ~ `veg-cycle-start`)
+
+mm.fit.beta <- glmmTMB(
+  prop_reduction ~ (`veg-distribution` + `burnt-neighbor-limit` + `burn-cost` + 
+                    `burn-veg-type-threshold` + `movement-model`) + 
+                   (1 | `cycle-duration`:`veg-cycle-start`),
+  ziformula = ~ (`veg-distribution` + `burnt-neighbor-limit` + `burn-cost` + 
+                 `burn-veg-type-threshold` + `movement-model`),
+  data = reg.data,
+  family = beta_family(link = "logit")
+)
+
+
+sim <- DHARMa::simulateResiduals(mm.fit.beta, n=200)
+plot(sim)
+DHARMa::testDispersion(sim)
+DHARMa::testZeroInflation(sim)
+DHARMa::testOutliers(sim, type = "bootstrap")
+
+
+knitr::kable(tidy(mm.fit.beta) %>% filter(component == "cond") %>% select(-component, -group), digits = 3)
+```
+
+The parameters significant and relatively strong effects on forager mobility at the end of model run are the burning costs and the burnt neighbor limits. Consistent with most other results, relaxing burning costs and limits leads to more reduction of steps because it leads to more burning events and therefore increased resource availability within a local neighborhood. Directed walks also result in more reduction of steps because agents are able to target high value patches and therefore do not need to spend as much time "searching" to reach their energy needs. 
+
+
+## Correlations between forager mobility and population density
+
+Because mobility is the behavior that agents can control in the model, we looked at how changes in this behavior changes with population evolution using Kendall's tau correlations across time.
+
+```{r mobility-pop-correlations-1, fig.cap="Relationship between average steps per foraging bout during climatic intervals and the average population density ", echo=FALSE, fig.height=6, fig.width=8, message=FALSE, warning=FALSE, out.width='100%'}
+
+summary_data = calc_kendall_pair(
+    rates, 
+    "avg.pop.density", "avg.mean.fm", 
+    "pop density ~ steps per bout", 
+    parameters = c("burn-cost", "movement-model")
+  )
+
+ggplot(
+    summary_data,
+    aes(x = tick_mid, y = kendall_tau, color = climate.condition)
+  ) +
+    geom_hline(yintercept = 0, linetype = "dashed", color = "grey50") +
+    geom_line(linewidth = 0.6, alpha = 0.85) +
+    geom_point(aes(shape = sig_label), size = 1.8) +
+    scale_shape_manual(values = c("ns" = 1, "p < 0.05" = 16)) +
+    scale_color_brewer(palette = "Set2") +
+    facet_grid(`movement-model` ~ `burn-cost`, labeller = labeller(`burn-cost` = bc.labs, `movement-model` = move.labs), scales = "free_x") +
+    theme_minimal() +
+    theme(legend.position = "bottom", legend.box = "vertical")
+
+```
+
+Throughout model run, these outputs are highly negatively correlated (Figure S\@ref(fig:mobility-pop-correlations-1)). This suggests that lower amounts of mobility allow higher population densities because each foraging group requires less room to meet their foraging needs.
+
+# Forager interactions
+
+When looking at forager interactions, we consider them in relation to population size since more foragers on the landscape will necessarily mean more possible interactions. The model outputs proportions of the population interacted with averaged across all agents at each tick.
+
+```{r adj-fi-viz, fig.cap="Trends in average proportion of population a given agent interacts with across model run", echo=FALSE, message=FALSE, warning=FALSE, out.width="100%", fig.height=7}
+mean((data %>% filter(ticks > 0))$mean.fi)
+mean((data %>% filter(ticks > 0))$high.fi)
+mean((data %>% filter(ticks > 0))$low.fi)
+
+ggplot(sampled_data %>% filter(ticks > 0)) +
+  geom_smooth(aes(x = ticks, y = mean.fi, color = `movement-model`), se = T) +
+  facet_grid(`cycle-duration` + `veg-cycle-start` ~ `burn-cost`, 
+             labeller = labeller(`veg-cycle-start` = start.labs, 
+                                 `cycle-duration` = cycle.labs, 
+                                 `burn-cost` = bc.labs)) +
+  scale_color_colorblind() +
+  theme(legend.position = "bottom", strip.text = element_text(size = 6))
+
+
+```
+
+When we visualize these differences (Figure S\@ref(fig:adj-fi-viz)), we can see that for random walks, there is relatively no change in interaction proportions across model run. For directed walked, there is a decrease in interactions across model run for all burning costs except for the highest ones.  
+
+## Forager interactions at the end of model run
+We used quasibinomial regressions to examine the effects of the parameters on the proportion of forager interactions at the end of model run for directed walk scenarios. To assess the relevance of parameters to the model, we run Type II tests using F-statistics.
+
+```{r adj-fi-reg-2, echo=TRUE, message=FALSE, warning=FALSE, fig.show="hold", out.width='100%', fig.height=3}
+reg.params = c(
+  "cycle-duration", 
+  "veg-distribution",
+  "veg-cycle-start", 
+  "burn-cost",
+  "burn-veg-type-threshold",
+  "burnt-neighbor-limit"
+)
+
+reg.data = data %>% filter(ticks == 4000, `movement-model` == "\"Directed Walk\"") %>% 
+  select_at(c("ticks", "mean.fi", reg.params, "pop.density")) %>%
+  mutate(across(reg.params, as.factor))
+
+reg.fit1 = glm(mean.fi ~ (`cycle-duration` + 
+                            `veg-cycle-start` +
+                            `veg-distribution` + 
+                            `burn-cost` +
+                            `burn-veg-type-threshold` + 
+                            `burnt-neighbor-limit`)^2, 
+               data = reg.data, 
+               family = quasibinomial())
+
+summary(reg.fit1)$dispersion
+1 - (reg.fit1$deviance / reg.fit1$null.deviance)
+par(mfrow = c(1, 2))
+plot(fitted(reg.fit1), residuals(reg.fit1, type = "pearson"))
+abline(h = 0, lty = 2)
+
+plot(cooks.distance(reg.fit1), type = "h")
+abline(h = 4 / nrow(reg.data), lty = 2)
+par(mfrow = c(1, 1))
+
+kable(
+  tidy(car::Anova(reg.fit1, type = "II", test.statistic = "F")) %>%
+    arrange(desc(statistic)), 
+  digits = 5
+)
+
+```
+We can see that  burning costs and burnt neighbor limits are the largest drivers of forager interaction values at the end of model run.
+
+## Change in forager interactions over time
+```{r interaction-change-over-time, fig.cap="Change in proportion of the population foragers interact with across each climatic interval", out.width="100%", fig.height=6, echo=FALSE, message=FALSE, warning=FALSE}
+ggplot(rates %>% 
+         filter(`veg-cycle-start` == "\"productive\"", `cycle-duration` == "250") %>% 
+         filter(`movement-model` == "\"Directed Walk\"")) +
+  geom_boxplot(aes(x = tick_range, y = avg.mean.fi, 
+                   color = climate.condition)) +
+  facet_grid( `burnt-neighbor-limit` ~ `burn-cost`, labeller = label_both) +
+  scale_color_brewer(palette = "Set2") +
+  theme(axis.text.x = element_text(angle = 90, size = 6, hjust = 1), 
+        legend.position = 'bottom')
+
+```
+When we look at how forager interactions change over across climate intervals, we can clearly see a decline in interactions for most modeled scenarios; however, this is followed by a subsequent increases at the lowest burning costs when *burnt-neighbor-limit* = 8 (Figure S\@ref(fig:interaction-change-over-time). The question is how is this correlated with out model behaviors.
+
+## Correlations between forager interactions and other model outputs
+Therefore, we investigate how interaction rates over time are related to mobility, population density, and network structure. We look at only model runs with directed walks. 
+```{r interactions-mobility, fig.cap="Relationship between proportion of population foragers interact with and steps per foraging bout across model runs with directed walks", echo=FALSE, fig.height=6, fig.width=8, message=FALSE, warning=FALSE, out.width="100%"}
+
+summary_data = calc_kendall_pair(
+    rates %>% 
+  filter(`movement-model` == "\"Directed Walk\"" ), 
+    "avg.mean.fi", "avg.mean.fm", 
+    "interaction proportion ~ steps per bout", 
+    parameters = c("burn-cost", "burnt-neighbor-limit")
+  )
+
+ggplot(
+    summary_data,
+    aes(x = tick_mid, y = kendall_tau, color = climate.condition)
+  ) +
+    geom_hline(yintercept = 0, linetype = "dashed", color = "grey50") +
+    geom_line(linewidth = 0.6, alpha = 0.85) +
+    geom_point(aes(shape = sig_label), size = 1.8) +
+    scale_shape_manual(values = c("ns" = 1, "p < 0.05" = 16)) +
+    scale_color_brewer(palette = "Set2") +
+    facet_grid(`burnt-neighbor-limit` ~ `burn-cost`, labeller = labeller(`burn-cost` = bc.labs, `burnt-neighbor-limit` = bn.labs)) +
+    theme_minimal() +
+    theme(legend.position = "bottom", legend.box = "vertical")
+
+
+```
+Generally, interactions are highly positively correlated with mobility throughout model run (Figure S\@ref(fig:interactions-mobility)), meaning that overall less mobility reduces the number of interactions with directed walks. However, the strength of these correlations is heavily dependent on burning costs and limits. We can clearly see that there are very few significant correlations between interactions and number of steps per foraging bout for the highest burning costs. Also, we see a similar changing trend when burn costs are low and burnt neighbor limit is 8 (unlimited); here, mobility and interactions become less correlated by the end of model run, suggesting something else is governing the dynamics of interactions.
+
+
+```{r interactions-burnt, fig.cap="Relationship between proportion of population foragers interact with and proportions of unforageable land for model scenarios with directed walks", echo=FALSE, fig.height=6, fig.width=8, message=FALSE, warning=FALSE, out.width="100%"}
+
+summary_data = calc_kendall_pair(
+    rates %>% 
+  filter(`movement-model` == "\"Directed Walk\"" ), 
+    "avg.mean.fi", "mean_burnt", 
+    "interaction count ~ burnt", 
+    parameters = c("burn-cost", "burnt-neighbor-limit")
+  )
+
+ggplot(
+    summary_data,
+    aes(x = tick_mid, y = kendall_tau, color = climate.condition)
+  ) +
+    geom_hline(yintercept = 0, linetype = "dashed", color = "grey50") +
+    geom_line(linewidth = 0.6, alpha = 0.85) +
+    geom_point(aes(shape = sig_label), size = 1.8) +
+    scale_shape_manual(values = c("ns" = 1, "p < 0.05" = 16)) +
+    scale_color_brewer(palette = "Set2") +
+    facet_grid(`burnt-neighbor-limit` ~ `burn-cost`, labeller = labeller(`burn-cost` = bc.labs, `burnt-neighbor-limit` = bn.labs)) +
+    theme_minimal() +
+    theme(legend.position = "bottom", legend.box = "vertical")
+
+```
+The correlation between interaction proportions and burnt landscape proportions across model run helps us understand what is happening. Here, a switch to strong positive correlations by the end of model run, meaning that the larger proportions of burnt landscape at the end of model run correspond with the slighly increased interaction proportions.This makes sense because populations will be forced to travel further as they compete for increasingly limited forageable patches, increasing the interaction rates.
+
+
+## Network similarity 
+In addition to understanding overall forager interaction rates, we look at the composition of this network over time. To do so, we calculated the Jaccard similarity of each agents connections between t-1 and t.  
+
+```{r same-network-1, fig.cap="Trends in network similarity across model runs.", echo=FALSE, fig.height=5, fig.width=8, message=FALSE, warning=FALSE}
+ggplot(sampled_data %>% filter(ticks > 0)) +
+  geom_smooth(aes(x = ticks, y = net.sim, color = `burn-cost`), se = T) +
+  facet_grid( ~ `movement-model` , 
+             labeller = labeller(`veg-cycle-start` = start.labs, 
+                                 `cycle-duration` = cycle.labs, 
+                                 `movement-model` = move.labs), scales = "free") +
+  scale_color_brewer(palette = "Set2", labels = label_dictionary(bc.labs)) +
+  theme(legend.position = "bottom", strip.text = element_text(size = 6))
+
+```
+
+When we plot network similarity over time, we see that random walks result in overall more similar networks compared to directed walks and that network similarity appears to have increased by the end of model run in most scenarios (Figure S\@ref(fig:same-network-1)). We also see basically no change in network similarity across random walk scenarios. Instead most of the variability appears confined to directed walk scenarios and the lower burning costs in particular. 
+
+### Effects of model parameters on forager network similarity
+To look at the effects of the model parameters on network similarity, we perform a Beta regression on the network similarity value at the end of model run for only directed walk scenarios. We then perform a drop test to determine which parameters explain the most variation in network similarity values via AIC comparison. 
+
+```{r net-sim-reg, out.width = '100%', fig.height=4, echo=TRUE, message=FALSE, warning=FALSE}
+
+beta.data = data %>% filter(ticks == 4000) %>% 
+  filter(`movement-model` == "\"Directed Walk\"") %>%
+  select(all_of(c("ticks", "net.sim", parameters))) %>%
+  mutate(across(parameters, as.factor))
+
+fit_main <- betareg(net.sim ~ (`cycle-duration` + 
+                               `veg-cycle-start` +
+                               `veg-distribution` + 
+                               `burn-cost` +
+                               `burn-veg-type-threshold` + 
+                               `burnt-neighbor-limit`), 
+                    data = beta.data, na.action = na.fail)
+fit_2way <- betareg(net.sim ~ (`cycle-duration` + 
+                               `veg-cycle-start` +
+                               `veg-distribution` + 
+                               `burn-cost` +
+                               `burn-veg-type-threshold` + 
+                               `burnt-neighbor-limit`)^2, 
+                    data = beta.data, na.action = na.fail)
+
+lrtest(fit_main, fit_2way)
+
+main_terms = attr(terms(fit_main), "term.labels")[attr(terms(fit_main), "order") == 1]
+main_ll = as.numeric(logLik(fit_main))
+main_aic = AIC(fit_main)
+
+main_drop_df <- map_df(main_terms, function(t) {
+  mod_drop <- update(fit_main, as.formula(sprintf(". ~ . - %s", t)))
+  lr <- lrtest(mod_drop, fit_main)
+  d_ll <- main_ll - as.numeric(logLik(mod_drop))
+  
+  data.frame(
+    term = t,
+    model_used = "fit_main",
+    order = 1,
+    df = lr[2, "Df"],
+    deltaLogLik = d_ll,
+    LL_per_df = d_ll / lr[2, "Df"],
+    deltaAIC = AIC(mod_drop) - main_aic,
+    p_value = lr[2, "Pr(>Chisq)"],
+    stringsAsFactors = FALSE
+  )
+})
+
+int2_terms <- attr(terms(fit_2way), "term.labels")[attr(terms(fit_2way), "order") == 2]
+int2_ll <- as.numeric(logLik(fit_2way))
+int2_aic <- AIC(fit_2way)
+
+int2_drop_df <- map_df(int2_terms, function(t) {
+  mod_drop <- update(fit_2way, as.formula(sprintf(". ~ . - %s", t)))
+  lr <- lrtest(mod_drop, fit_2way)
+  d_ll <- int2_ll - as.numeric(logLik(mod_drop))
+  
+  data.frame(
+    term = t,
+    model_used = "fit_2way",
+    order = 2,
+    df = lr[2, "Df"],
+    deltaLogLik = d_ll,
+    LL_per_df = d_ll / lr[2, "Df"],
+    deltaAIC = AIC(mod_drop) - int2_aic,
+    p_value = lr[2, "Pr(>Chisq)"],
+    stringsAsFactors = FALSE
+  )
+})
+
+combined_drop_df <- bind_rows(main_drop_df, int2_drop_df) %>%
+  arrange(desc(deltaAIC))
+
+knitr::kable(combined_drop_df, digits = 4)
+
+
+```
+
+We find that the interaction of burning costs and burning limits are of the most importance, similar to what we see for interaction proportions. This means that network size and network structure are responding to similar dynamics in the model.  
+
+```{r net-sim-regressions-results-1, out.width = '100%', fig.height=4, echo=TRUE, message=FALSE, warning=FALSE}
+ggplot(sampled_data %>% filter(ticks > 0, `movement-model` == "\"Directed Walk\"")) +
+  geom_smooth(aes(x = ticks, y = net.sim, color = `burn-cost`), se = T) +
+  facet_grid(`burn-veg-type-threshold` ~ `burnt-neighbor-limit` , 
+             labeller = label_both) +
+  scale_color_brewer(palette = "Set2", labels = label_dictionary(bc.labs)) +
+  theme(legend.position = "bottom", strip.text = element_text(size = 6))
+```
+
+We can see that the interaction between these three parameters results in unique trends in network similarity over time (Figure S\@ref(fig:net-sim-regressions-results-1)). For example, it is only with the most relaxed burning limits and lowest burning costs that we see a sharp increase in network similarity at the end of model run. For more restricted burning behaviors, network similarity actually decreases over time. This is likely related to the increase in burnt patches that coincides with the increase in interactions we saw above.    
+
+### Correlations between network similarity and other model outputs
+```{r net-sim-burnt, fig.cap="Relationship between network similarity and proportions of unforageable land for model scenarios with directed walks during short climatic cycles (100 ticks) starting in a productive interval ", echo=FALSE, fig.height=6, fig.width=8, message=FALSE, warning=FALSE, out.width="100%"}
+
+summary_data = calc_kendall_pair(
+    rates %>% 
+  filter(`movement-model` == "\"Directed Walk\"" ), 
+    "avg.net.sim", "avg.prop.unforageable", 
+    "network similarity ~ unforageable", 
+    parameters = c("burn-cost", "burnt-neighbor-limit")
+  )
+
+ggplot(
+    summary_data,
+    aes(x = tick_mid, y = kendall_tau, color = climate.condition)
+  ) +
+    geom_hline(yintercept = 0, linetype = "dashed", color = "grey50") +
+    geom_line(linewidth = 0.6, alpha = 0.85) +
+    geom_point(aes(shape = sig_label), size = 1.8) +
+    scale_shape_manual(values = c("ns" = 1, "p < 0.05" = 16)) +
+    scale_color_brewer(palette = "Set2") +
+    facet_grid(`burnt-neighbor-limit` ~ `burn-cost`, labeller = labeller(`burn-cost` = bc.labs, `burnt-neighbor-limit` = bn.labs)) +
+    theme_minimal() +
+    theme(legend.position = "bottom", legend.box = "vertical")
+
+```
+
+Here, we show this relationship: increasingly positively correlations between network similarity and proportions of the landscape that are unforageable across nearly every type of burning regime (Figure S\@ref(fig:net-sim-burnt)). This suggests that network similarity increasing network similarity is strongly related to amount of available forage. As fewer patches are available for forage across a time interval, it forces agents into spatial proximity which means they can will interact with more of the same people from time step to time step.
+
+
+## Network distances
+We specifically tracked the spatial distances that networks cover through time by calculating the distance between pairs of agents in each network and then averaging that across the network. 
+
+```{r network-distance-viz, fig.cap="Trends in network distance across model runs.", echo=FALSE, fig.height=5, fig.width=8, message=FALSE, warning=FALSE}
+ggplot(sampled_data %>% filter(ticks > 0)) +
+  geom_smooth(aes(x = ticks, y = net.clust, color = `burn-cost`), se = T) +
+  facet_grid(`veg-cycle-start` + `cycle-duration` ~ `movement-model` , 
+             labeller = labeller(`veg-cycle-start` = start.labs, 
+                                 `cycle-duration` = cycle.labs, 
+                                 `movement-model` = move.labs), scales = "free") +
+  scale_color_brewer(palette = "Set2", labels = label_dictionary(bc.labs)) +
+  theme(legend.position = "bottom", strip.text = element_text(size = 6))
+
+```
+We find that with directed walks, similar to the decrease in forager movement, there is also a decrease in the spatial distance between individual agents in the same network (Figure S\@ref(fig:network-distance-viz)). 
+
+### Effects of model parameters on network distances
+
+We investigate how model parameters affect the final value of network distances. Here, we look only at model runs with directed walks and we use models with a productive climatic start and short climate cycles as those variables do not significantly impact the overall patterns as seen above. 
+
+```{r net-dist-regs, echo=TRUE, message=FALSE, warning=FALSE, out.width="100%"}
+reg.parameters = c(
+  "veg-distribution", 
+  "burnt-neighbor-limit",
+  "burn-cost", 
+  "burn-veg-type-threshold" 
+)
+
+reg.data = data %>% filter(ticks == 4000, 
+                           `veg-cycle-start` == "\"productive\"", 
+                           `cycle-duration` == 100, 
+                           `movement-model` == "\"Directed Walk\"") %>% 
+  select(c("net.clust", reg.parameters)) 
+
+hist(reg.data$net.clust)
+
+fit1 = glm(net.clust ~ (`veg-distribution` + `burnt-neighbor-limit` + 
+                         `burn-cost` + `burn-veg-type-threshold`)^2, 
+            data = reg.data)
+hist(resid(fit1))
+plot(fit1, which = 1)
+
+plot_summs(fit1, scale = T)
+
+```
+We can see that burning costs and limits and the interactions between those variables exert the strongest impact on network distances at the end of model run, just like with network similarity and interaction proportions. 
+
+```{r network-distance-viz-2, fig.cap="Trends in network distance across model runs by burning parameters.", echo=FALSE, fig.height=5, fig.width=8, message=FALSE, warning=FALSE}
+ggplot(sampled_data %>% filter(ticks > 0, 
+                               `veg-cycle-start` == "\"productive\"", 
+                           `cycle-duration` == 100, 
+                           `movement-model` == "\"Directed Walk\"")) +
+  geom_smooth(aes(x = ticks, y = net.clust, color = `burn-cost`), se = T) +
+  facet_grid(`burnt-neighbor-limit` ~ `burn-veg-type-threshold`, 
+             labeller = labeller(`burn-veg-type-threshold` = bt.labs, 
+                                 `burnt-neighbor-limit` = bn.labs)) +
+  scale_color_brewer(palette = "Set2", labels = label_dictionary(bc.labs)) +
+  theme(legend.position = "bottom", strip.text = element_text(size = 6))
+
+```
+
+### Correlations between network distances and other model outputs
+
+```{r net-dist-movement, fig.cap="Relationship between network distances and average steps per foraging bout for model scenarios with directed walks ", echo=FALSE, fig.height=6, fig.width=8, message=FALSE, warning=FALSE, out.width="100%"}
+summary_data = calc_kendall_pair(
+    rates %>% 
+  filter(`movement-model` == "\"Directed Walk\"" ), 
+    "avg.net.clust", "avg.mean.fm", 
+    "network distance ~ steps per bout", 
+    parameters = c("burn-cost", "burnt-neighbor-limit")
+  )
+
+ggplot(
+    summary_data,
+    aes(x = tick_mid, y = kendall_tau, color = climate.condition)
+  ) +
+    geom_hline(yintercept = 0, linetype = "dashed", color = "grey50") +
+    geom_line(linewidth = 0.6, alpha = 0.85) +
+    geom_point(aes(shape = sig_label), size = 1.8) +
+    scale_shape_manual(values = c("ns" = 1, "p < 0.05" = 16)) +
+    scale_color_brewer(palette = "Set2") +
+    facet_grid(`burnt-neighbor-limit` ~ `burn-cost`, labeller = labeller(`burn-cost` = bc.labs, `burnt-neighbor-limit` = bn.labs)) +
+    theme_minimal() +
+    theme(legend.position = "bottom", legend.box = "vertical")
+
+```
+
+We can see that network distances are clearly positively correlated with  movement overall across model run for all but the highest burning costs (Figure S\@ref(fig:net-dist-movement)), meaning that network distances decrease as forager mobility decreases overall. 
+
+```{r net-dist-rates, fig.cap="Relationship between network distances and average steps per foraging bout for model scenarios with directed walks during short climatic cycles (100 ticks) starting in a productive interval ", echo=FALSE, fig.height=6, fig.width=8, message=FALSE, warning=FALSE, out.width="100%"}
+traj_data = rates %>%
+  filter(
+    `veg-cycle-start` == "\"productive\"",
+    `cycle-duration` == 100,
+    `movement-model` == "\"Directed Walk\""
+  ) %>%
+  group_by(tick_mid, climate.condition, `burnt-neighbor-limit`, `burn-cost`) %>%
+  summarize(
+    mean_clust = mean(avg.net.clust, na.rm = TRUE),
+    sd_clust = sd(avg.net.clust, na.rm = TRUE),
+    mean_fm = mean(avg.mean.fm, na.rm = TRUE),
+    sd_fm = sd(avg.mean.fm, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    norm_clust = (mean_clust - min(mean_clust, na.rm = TRUE)) /
+                 (max(mean_clust, na.rm = TRUE) - min(mean_clust, na.rm = TRUE)),
+    norm_fm    = (mean_fm - min(mean_fm, na.rm = TRUE)) /
+                 (max(mean_fm, na.rm = TRUE) - min(mean_fm, na.rm = TRUE))
+  ) %>%
+  pivot_longer(
+    cols = c(norm_clust, norm_fm),
+    names_to = "metric",
+    values_to = "normalized_value"
+  ) %>%
+  mutate(
+    metric = recode(metric,
+      "norm_clust" = "avg.net.clust",
+      "norm_fm" = "avg.mean.fm"
+    )
+  )
+
+ggplot(
+  traj_data,
+  aes(
+    x = tick_mid,
+    y = normalized_value,
+    color = climate.condition,
+    linetype = metric,
+    group = interaction(climate.condition, metric)
+  )
+) +
+  geom_line(linewidth = 0.7, alpha = 0.9) +
+  scale_color_brewer(palette = "Set2") +
+  scale_linetype_manual(values = c("avg.net.clust" = "solid", "avg.mean.fm" = "dashed")) +
+  scale_x_continuous(breaks = c(0, 1500, 3000)) +
+  facet_grid(`burnt-neighbor-limit` ~ `burn-cost`, labeller = label_both) +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+
+```
+However, when we compared scaled rates of change in these variable across model run, we can see that network distances generally decrease at faster rates than forager movement, particularly during unproductive periods (Figure S\@ref(fig:net-dist-rates)). This suggests that a separate aspect of the model is resulting in shorter distance between agents in the network beyond reduced mobility alone. 
+
+```{r net-dist-burnt, fig.cap="Relationship between network distances and network similarity for model scenarios with directed walks ", echo=FALSE, fig.height=6, fig.width=8, message=FALSE, warning=FALSE, out.width="100%"}
+summary_data = calc_kendall_pair(
+    rates %>% 
+  filter(`movement-model` == "\"Directed Walk\"" ), 
+    "avg.net.clust", "avg.prop.unforageable", 
+    "network distances ~ unforageable", 
+    parameters = c("burn-cost", "burnt-neighbor-limit")
+  )
+
+ggplot(
+    summary_data,
+    aes(x = tick_mid, y = kendall_tau, color = climate.condition)
+  ) +
+    geom_hline(yintercept = 0, linetype = "dashed", color = "grey50") +
+    geom_line(linewidth = 0.6, alpha = 0.85) +
+    geom_point(aes(shape = sig_label), size = 1.8) +
+    scale_shape_manual(values = c("ns" = 1, "p < 0.05" = 16)) +
+    scale_color_brewer(palette = "Set2") +
+    facet_grid(`burnt-neighbor-limit` ~ `burn-cost`, labeller = labeller(`burn-cost` = bc.labs, `burnt-neighbor-limit` = bn.labs)) +
+    theme_minimal() +
+    theme(legend.position = "bottom", legend.box = "vertical")
+
+```
+
+We find similar patterns in the correlations between network distances and proportions of unforageable land as we did with network similarity (Figure S\@ref(fig:net-dist-burnt)), where the relationships become increasingly positive by the end of model run. This would help explain why network distances see a slight increase at the end of model run in some scenarios; as the landscape becomes increasingly unforageable, agents must travel farther to find forageable patches, increasing the distance between pairs in the network. 
+
+# References
+
+```{r citations, echo=FALSE, message=FALSE, warning=FALSE}
+pkgs <- grateful::cite_packages(
+  output = "table",
+  out.dir = ".", 
+  pkgs = "ForageModv03_Supplementary-Analyses.Rmd",
+)
+
+bib_file = "grateful-refs.bib"
+
+if(file.exists(bib_file)) {
+  bib_text = readLines(bib_file)
+  bib_text = gsub("&", "\\\\&", bib_text)
+  writeLines(bib_text, bib_file)
+}
+
+
+pander::pander(pkgs, justify = "left")
+
+
+```
