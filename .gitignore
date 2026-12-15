@@ -4,13 +4,9 @@ ForageModv01.nlogo
 *.DS_Store
 
 preliminary-results/
-sensitivity-analysis_parameters/*.csv
-sensitivity-analysis_parameters/*.rds
-sensitivity-analysis_time/*.csv
-sensitivity-analysis_time/*.rds
+sensitivity_analysis_parameters/*.csv
+sensitivity_analysis_time/*.csv
 results/*.csv
-results/*.rds
-results/outputs/*.rds
 
 ## R gitignore default
 # History files
