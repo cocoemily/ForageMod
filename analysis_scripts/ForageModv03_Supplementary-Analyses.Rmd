@@ -89,7 +89,8 @@ parameters = c(
 )
 
 #output data
-data = readRDS("../results/full_experiments_data.rds")
+data = readRDS("../results/full_experiments_data.rds") #full dataset
+#data = readRDS("../results/full_experiments_data.rds") #sampled dataset for reproducibility
 
 data$`cycle-duration` = as.factor(data$`cycle-duration`)
 data$`veg-cycle-start` = as.factor(data$`veg-cycle-start`)

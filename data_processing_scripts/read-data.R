@@ -9,6 +9,16 @@ experiments = sub("^experiment_([^_]+)_.*$", "\\1", exp.list)
 experiments = unique(experiments)
 #print(length(experiments))
 
+parameters = c(
+  "cycle-duration",  # 100, 250
+  "veg-cycle-start", # productive, unproductive
+  "veg-distribution", # random, clustered
+  "burnt-neighbor-limit", # 1, 4, 8
+  "burn-cost", # 0, 50
+  "burn-veg-type-threshold", # 4, 7
+  "movement-model" #Random, Directed
+)
+
 outputs = c(
   "vegetation-types",
   "burning-behavior", 
@@ -120,3 +130,13 @@ final.data <- foreach(
 stopCluster(cl)
 
 saveRDS(final.data, file = "results/full_experiments_data.rds")
+
+sample = final.data %>%
+  group_by(exp) %>%
+  slice(1) %>%
+  group_by(across(all_of(parameters))) %>%
+  slice_sample(prop = 0.50) %>%
+  pull(exp)
+
+sampled_data = final.data %>% filter(exp %in% sample)
+saveRDS(sampled_data, file = "results/sampled_experiments_data.rds")

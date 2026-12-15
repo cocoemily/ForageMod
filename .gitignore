@@ -7,6 +7,7 @@ preliminary-results/
 sensitivity_analysis_parameters/*.csv
 sensitivity_analysis_time/*.csv
 results/*.csv
+results/full_experiments_data.rds
 
 ## R gitignore default
 # History files
