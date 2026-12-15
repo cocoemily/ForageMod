@@ -1,5 +1,5 @@
 ---
-title: "Supplementary Material 2 for: Low-cost niche construction can create conditions for subdivided populations"
+title: "Supplementary Material 2 for: Emergence of population structure through low-cost niche construction"
 subtitle: "Supplementary Analyses"
 
 output:
